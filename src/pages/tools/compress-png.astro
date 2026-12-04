@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Compressor from '../../components/Compressor.astro';
+---
+
+<Layout title="Compress PNG — Reduce PNG File Size Free, No Upload" description="Compress PNG images free in your browser. Shrink screenshots, logos and graphics with palette reduction and resizing — no uploads, no sign-up.">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-600 dark:text-gray-300">Compress PNG</span>
+    </nav>
+
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <div class="inline-grid place-items-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 mb-5">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M16 21h3a2 2 0 0 0 2-2v-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Compress PNG</h1>
+      <p class="text-gray-500 dark:text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">Shrink screenshots, logos and graphics while keeping them pixel-perfect. Pre-set to PNG output — just drop your images.</p>
+    </div>
+
+    <Compressor presetFormat="png" />
+
+    <!-- SEO content -->
+    <section class="mt-14 space-y-4">
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">When to use PNG</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">PNG is lossless: screenshots, logos, icons and text stay pixel-perfect, and it supports full transparency. That is exactly what you want for graphics — and exactly why photo PNGs are enormous. A single phone photo saved as PNG can be 10–20 MB.</p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">The compressor above is pre-set to output PNG. At quality 100 the output is lossless; lower the quality and the tool trims the color palette instead, which shrinks graphics dramatically while keeping edges crisp.</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">Quality guidance for PNG</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">For screenshots and logos, start at quality 100 (lossless) and check the size. If it is still too big, step down gradually — palette reduction is usually invisible on flat-color graphics long before it shows on photos.</p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Honestly, though: if the image is a photograph, PNG is the wrong tool. Convert it to JPG or WebP instead and it will be a fraction of the size at the same visible quality. Keep PNG for graphics; convert photos.</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">Tips</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Resizing is the fastest win for oversized screenshots — a 4K capture displayed at half size does not need its full 3840 px. Set a max width and watch the size fall.</p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Need a PNG under a strict limit? Lower the max dimensions first, then the quality. And if a PNG barely shrinks, it may already be well-optimized — the tool keeps your original and says so.</p>
+      </div>
+    </section>
+  </div>
+</Layout>

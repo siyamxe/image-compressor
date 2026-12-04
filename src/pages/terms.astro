@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const terms = [
+  'Free for personal and commercial use, with no daily limits.',
+  'You keep all rights to your images; compressing a file here changes nothing about its ownership.',
+  'Provided “as is” — always keep your originals, and check important images with the comparison slider before relying on a compressed copy.',
+  "Don't use it for content you don't have the right to process.",
+];
+---
+
+<Layout title="Terms of Use — Image Compressor" description="Image Compressor terms of use: free for personal and commercial use, you keep all rights to your images, provided as is.">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-600 dark:text-gray-300">Terms of Use</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-12" data-i18n="termsTitle">Terms of Use</h1>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <ul class="space-y-4">
+        {terms.map((term, i) => (
+          <li class="flex gap-3 text-gray-600 dark:text-gray-300 leading-relaxed">
+            <svg class="text-emerald-600 shrink-0 mt-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span data-i18n={`term${i + 1}`}>{term}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-6">
+        Because all processing happens in your browser, availability depends on your
+        device and browser. Formats your browser cannot decode (for example HEIC on some
+        browsers) cannot be compressed here.
+      </p>
+    </div>
+  </div>
+</Layout>

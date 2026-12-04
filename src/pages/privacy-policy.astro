@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const points = [
+  { h: 'No uploads', html: '<strong>No uploads.</strong> Your images are processed locally on your device and are never sent to, or stored on, any server.', key: 'priv1' },
+  { h: 'No accounts', html: '<strong>No accounts.</strong> No sign-up, no email collection, nothing to log into.', key: 'priv2' },
+  { h: 'No file tracking', html: '<strong>No file tracking.</strong> Your images cannot be seen, kept or shared — technically, not just by policy.', key: 'priv3' },
+  { h: 'Metadata', html: '<strong>Metadata.</strong> Re-encoding removes EXIF data (GPS, camera, timestamps) from downloaded files.', key: 'priv4' },
+];
+---
+
+<Layout title="Privacy Policy — Image Compressor" description="Image Compressor privacy policy: your images are processed locally on your device and never uploaded, stored or tracked.">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-600 dark:text-gray-300">Privacy Policy</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3" data-i18n="privacyTitle">Privacy Policy</h1>
+    <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-12">
+      The short version: this tool is architected so that collecting your data is not
+      merely against policy — it is technically impossible.
+    </p>
+
+    <div class="space-y-4">
+      {points.map((pt) => (
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+          <h2 class="font-semibold text-lg mb-2">{pt.h}</h2>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n-html={pt.key} set:html={pt.html} />
+        </div>
+      ))}
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-lg mb-2">Nothing stored</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="priv5">Closing the tab removes everything. There is nothing stored to delete.</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-lg mb-2">Preferences on your device</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+          The site remembers two preferences in your browser's local storage — your
+          dark/light theme choice and your language choice. They never leave your device
+          and contain nothing about your images or identity.
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

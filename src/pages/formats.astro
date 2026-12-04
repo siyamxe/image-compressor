@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const formats = [
+  {
+    name: 'JPEG', sub: 'Best for photos', subKey: 'jpgSub',
+    p: 'The universal photo format. Re-encoding at quality 80 typically cuts a camera JPEG by 40–70% with no visible difference on screen. No transparency; works everywhere.',
+    pKey: 'jpgP', href: '/tools/compress-jpeg', btn: 'Compress JPEG',
+  },
+  {
+    name: 'WebP', sub: 'Smallest files', subKey: 'webpSub',
+    p: "Google's modern format beats JPEG by roughly 25–35% at equal quality and supports transparency like PNG. Supported by every current browser — the best default for websites.",
+    pKey: 'webpP', href: '/tools/compress-webp', btn: 'Compress WebP',
+  },
+  {
+    name: 'PNG', sub: 'Best for graphics', subKey: 'pngSub',
+    p: 'Lossless, so screenshots, logos and text stay pixel-perfect — but photo PNGs are huge. Keep PNG for graphics; convert photos to JPG or WebP instead.',
+    pKey: 'pngP', href: '/tools/compress-png', btn: 'Compress PNG',
+  },
+];
+---
+
+<Layout title="Formats — JPEG vs WebP vs PNG, Which Should You Use?" description="JPEG, WebP and PNG compared: which format for photos, graphics and the web, and how each one compresses.">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3" data-i18n="formatsTitle">Formats</h1>
+    <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-12" data-i18n="formatsLede">Format matters as much as the quality slider. Pick by the job, not by habit.</p>
+
+    <div class="space-y-4 mb-4">
+      {formats.map((f) => (
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+          <div class="flex items-baseline gap-3 mb-2">
+            <h2 class="font-semibold text-xl">{f.name}</h2>
+            <span class="text-sm font-semibold text-indigo-600" data-i18n={f.subKey}>{f.sub}</span>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-5" data-i18n={f.pKey}>{f.p}</p>
+          <a class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors" href={f.href}>{f.btn}</a>
+        </div>
+      ))}
+    </div>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <h2 class="font-semibold text-xl mb-3" data-i18n="gifTitle">Animated GIF &amp; SVG</h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="gifP">These pass through unchanged. Flattening an animation to its first frame or rasterizing a vector would destroy the file, so the tool won't pretend to compress them.</p>
+    </div>
+  </div>
+</Layout>

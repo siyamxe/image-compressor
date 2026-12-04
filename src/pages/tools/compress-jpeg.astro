@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Compressor from '../../components/Compressor.astro';
+---
+
+<Layout title="Compress JPEG — Reduce JPG File Size Free, No Upload" description="Compress JPEG images free in your browser. Cut JPG file size by 40–70% at quality 80, resize, and strip EXIF — no uploads, no sign-up.">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-600 dark:text-gray-300">Compress JPEG</span>
+    </nav>
+
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <div class="inline-grid place-items-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 mb-5">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M16 21h3a2 2 0 0 0 2-2v-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Compress JPEG</h1>
+      <p class="text-gray-500 dark:text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">Cut JPG file size by 40–70% without losing visible quality. Pre-set to JPEG output — just drop your images.</p>
+    </div>
+
+    <Compressor presetFormat="jpeg" />
+
+    <!-- SEO content -->
+    <section class="mt-14 space-y-4">
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">When to use JPEG</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">JPEG is the universal photo format — the one every camera, phone, website and form upload accepts without question. If a file has to work everywhere, it should probably be a JPG.</p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">The compressor above is pre-set to output JPEG. Re-encoding at quality 80 typically cuts a camera JPEG by 40–70% with no visible difference on screen, because JPEG throws away exactly the fine detail your eyes are worst at seeing.</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">Quality guidance for JPEG</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Quality 80 is the sweet spot for almost everything: visually indistinguishable from the original in most photos, at a fraction of the size. Use 90–95 for print or further editing, and 50–65 when file size is all that matters — for example, squeezing under a 100–200 KB form-upload limit.</p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">One caution: JPEG has no transparency. Transparent areas of a PNG or WebP become white when converted, which is another reason to keep graphics in PNG instead.</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">Tips</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Resize before you lower quality — a 4000 px phone photo shown at 1280 px is carrying pixels nobody will ever see, and dropping them cuts size faster than any quality change.</p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Compress once. Re-compressing an already-compressed JPEG stacks losses; always start from your original file. If a file barely shrinks, the tool keeps your original untouched and tells you, rather than handing back a larger, worse copy.</p>
+      </div>
+    </section>
+  </div>
+</Layout>

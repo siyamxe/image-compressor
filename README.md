@@ -1,24 +1,48 @@
 # Image Compressor
 
-Compress JPEG, PNG, WebP and GIF images directly in the browser — no uploads, no sign-up, no watermarks.
+Free in-browser image compressor — compress JPG, PNG and WebP files with no
+uploads, no sign-up and no watermark. Batch compress, convert formats, resize,
+strip EXIF metadata, and compare before/after, all on the visitor's device.
 
-## Features
+**Live placeholder URL:** https://imagecompressor.siyamxe.workers.dev
+(change `site` in `astro.config.mjs` when the real domain is ready)
 
-- 100% in-browser compression — files never leave your device
-- Drag & drop, file picker, and clipboard paste
-- Live quality slider with presets, format conversion (Auto / JPG / WebP / PNG), and max-dimension resizing
-- Per-image before/after sizes with savings, batch totals, and Download All as ZIP
-- Before/after comparison slider to check quality
-- Multi-page layout: Compressor, Guide, Formats, FAQ, About (Privacy & Terms)
-- Dark / Light mode toggle and language picker (English, Español, Français, Deutsch, Português, हिन्दी)
-- Removes EXIF metadata from compressed images
+## Stack
 
-## Usage
+- [Astro](https://astro.build) 5 — static site, real multi-page routing
+- [Tailwind CSS](https://tailwindcss.com) 3 via `@astrojs/tailwind`
+- `@astrojs/sitemap` for `sitemap-index.xml`
+- The compressor itself is vanilla client-side JS (Canvas API) in
+  `src/components/Compressor.astro`; JSZip (CDN) powers Download All.
+- Dark mode via Tailwind's `class` strategy + a pre-paint inline script.
+- UI strings are translated with the built-in 6-language dictionary
+  (en/es/fr/de/pt/hi) in `src/components/I18n.astro`; long-form page copy is
+  English.
 
-Open `index.html` in a browser, or serve the folder with any static host (GitHub Pages, Cloudflare Pages, Vercel, Netlify).
+## Commands
 
-No build step required.
+| Command           | Action                                        |
+| ----------------- | --------------------------------------------- |
+| `npm install`     | Install dependencies                          |
+| `npm run dev`     | Start the dev server at `localhost:4321`      |
+| `npm run build`   | Build the production site to `dist/`          |
+| `npm run preview` | Preview the production build locally          |
 
-## Live version
+## Structure
 
-https://muse.ai/s/image-compressor-en6pxbh8rx0wg/dGgGq8MZ6EQZmdgtTVzbFXpD2M6lakNcDhHW2ZiyuKA
+```
+public/            favicon.svg, robots.txt
+src/
+  layouts/         Layout.astro (head, meta, theme script, Header/Footer)
+  components/      Header, Footer, Compressor (the tool), I18n
+  pages/           index, guide, formats, faq, about, contact,
+                   privacy-policy, terms, 404
+  pages/tools/     compress-jpeg, compress-png, compress-webp
+```
+
+## Deploy
+
+Run `npm run build` and publish `dist/` to any static host (the placeholder
+URL follows the Cloudflare Workers/Pages pattern used by CalcBox). Every page
+is a real directory with its own `index.html`, so clean URLs work out of the
+box.

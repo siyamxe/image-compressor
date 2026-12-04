@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const steps = [
+  { n: '01', t: 'Drop your images', p: 'Drag files in, browse, or paste from your clipboard. Batches are fine — twenty photos compress as fast as one.' },
+  { n: '02', t: 'Tune it live', p: 'Move the quality slider, switch format, or set a max size — every image re-compresses instantly. Watch the sizes before you commit.' },
+  { n: '03', t: 'Compare, then save', p: 'Open the before/after slider on any image to check quality with your own eyes, then download one by one or all as a ZIP.' },
+];
+const recs = [
+  { t: 'Website hero', p: 'WebP · Quality 75–80 · Max 1920 px. Heroes are the largest image on most pages — this keeps the impact, drops the weight.' },
+  { t: 'Blog images', p: 'WebP or JPG · Quality 80 · Max 1280 px. Article images are viewed small; 1280 px is plenty.' },
+  { t: 'Form uploads (100–200 KB)', p: 'JPG · Quality 60–70 · Max 1280 px. Resize first, then lower quality until the live size sits under the limit.' },
+  { t: 'Social posts', p: 'JPG · Quality 82–85 · Original size. Platforms re-compress anyway — start clean so their pass does less damage.' },
+  { t: 'Product listings', p: 'WebP · Quality 80 · Max 1600 px. Buyers zoom, so keep detail — WebP holds it at a much smaller size.' },
+  { t: 'Print / editing', p: 'PNG or JPG · Quality 92–100 · Original size. Keep maximum data — compress a copy for sharing, never your only master.' },
+];
+---
+
+<Layout title="Guide — How to Compress Images & Recommended Settings" description="How the image compressor works, plus recommended quality, format and resize settings for heroes, blogs, form uploads, social posts and print.">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3" data-i18n="guideTitle">Guide</h1>
+    <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-12" data-i18n="guideLede">How it works, and the right settings for the job.</p>
+
+    <div class="space-y-4 mb-14">
+      {steps.map((s, i) => (
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8 flex gap-5">
+          <span class="font-mono text-indigo-600 font-semibold pt-0.5">{s.n}</span>
+          <div>
+            <h2 class="font-semibold text-lg mb-1.5" data-i18n={`step${i + 1}T`}>{s.t}</h2>
+            <p class="text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n={`step${i + 1}P`}>{s.p}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="text-2xl font-bold tracking-tight mb-5" data-i18n="recTitle">Recommended settings</h2>
+    <div class="space-y-4 mb-14">
+      {recs.map((r, i) => (
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+          <h3 class="font-semibold mb-1.5" data-i18n={`rec${i + 1}T`}>{r.t}</h3>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n={`rec${i + 1}P`}>{r.p}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8 mb-4">
+      <h2 class="font-semibold text-xl mb-3" data-i18n="lossyTitle">Lossy vs. lossless</h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4" data-i18n-html="lossyP1"><strong>Lossy</strong> (JPG, WebP) discards data your eyes barely notice. At quality 80 the loss is invisible on screen — right for photos, web images and sharing.</p>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n-html="lossyP2"><strong>Lossless</strong> (PNG at quality 100) keeps every pixel exactly. Bigger files, but right for logos, screenshots and text that must stay pixel-perfect.</p>
+    </div>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <h2 class="font-semibold text-xl mb-3" data-i18n="limitTitle">Hitting a size limit</h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6" data-i18n="limitP">Portals, exam forms and job sites often cap uploads at 100–200 KB. Lower the quality slider and watch the output size update live. If that isn't enough, set Max width / height to 1280 px — resizing cuts size fastest.</p>
+      <a class="inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors" href="/" data-i18n="guideCta">Open the compressor</a>
+    </div>
+  </div>
+</Layout>

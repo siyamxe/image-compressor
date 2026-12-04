@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About — Image Compressor" description="Image Compressor is a free tool that shrinks images fast and privately, entirely in your browser — no uploads, no sign-up walls, no daily limits.">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6" data-i18n="aboutTitle">About</h1>
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4" data-i18n="aboutIntro">Image Compressor is a free tool that does one job properly: shrink images fast and privately, without upload queues, sign-up walls or daily limits. It runs entirely in your browser, using the image encoding built into it — with the quality, format and resize controls other tools hide.</p>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        Most image tools are built around a server: you upload, you wait, you download — and
+        the operator pays for bandwidth by adding accounts, caps and watermarks. This tool is
+        built the other way around. The compression happens on your device, so there is no
+        queue, no upload, and nothing about your images ever leaves your machine.
+      </p>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+        It is part of a small family of single-purpose web tools built on the same
+        principles: free, fast, private by design, and honest about what they cannot do —
+        animated GIFs and SVGs pass through untouched rather than being destroyed, and a
+        file that is already optimized is kept as-is and labelled, not quietly made worse.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4 mt-4">
+      <a href="/privacy-policy" class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+        <h2 class="font-semibold text-lg mb-1.5">Privacy Policy</h2>
+        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">No uploads, no accounts, no file tracking. Read the full policy.</p>
+      </a>
+      <a href="/terms" class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+        <h2 class="font-semibold text-lg mb-1.5">Terms of Use</h2>
+        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">Free for personal and commercial use. Read the terms.</p>
+      </a>
+    </div>
+  </div>
+</Layout>

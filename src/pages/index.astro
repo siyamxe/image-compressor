@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Compressor from '../components/Compressor.astro';
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Image Compressor',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (web browser)',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList:
+    'Batch image compression, JPG PNG WebP conversion, image resizing, EXIF removal, before/after comparison',
+};
+---
+
+<Layout title="Image Compressor — Compress JPG, PNG & WebP Free, No Upload">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppJsonLd)} />
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Hero -->
+    <div class="text-center max-w-2xl mx-auto pt-16 sm:pt-24 pb-10">
+      <h1 class="text-5xl sm:text-6xl font-bold tracking-tight leading-[1.05] mb-5" data-i18n-html="heroTitle">Compress images.<br />Keep the quality.</h1>
+      <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed" data-i18n="heroLede">Shrink JPG, PNG and WebP files right in your browser. No uploads, no sign-up, no limits.</p>
+    </div>
+
+    <Compressor />
+
+    <!-- Trust row -->
+    <ul class="flex flex-wrap gap-x-8 gap-y-2.5 justify-center py-8 text-gray-500 dark:text-gray-400 text-[0.9rem] list-none m-0 px-0">
+      <li class="flex items-center gap-2">
+        <svg class="text-emerald-600 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span data-i18n="trust1">Files never leave your device</span>
+      </li>
+      <li class="flex items-center gap-2">
+        <svg class="text-emerald-600 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span data-i18n="trust2">No sign-up, no limits</span>
+      </li>
+      <li class="flex items-center gap-2">
+        <svg class="text-emerald-600 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span data-i18n="trust3">EXIF metadata stripped</span>
+      </li>
+    </ul>
+
+    <!-- How it works / why -->
+    <section class="max-w-3xl mx-auto py-12">
+      <h2 class="text-3xl font-bold tracking-tight mb-4">How it works</h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        Most online compressors upload your photos to a server, queue them, and hand back a
+        smaller file — sometimes with a watermark or a daily cap. This one skips the server
+        entirely. Your browser already knows how to encode JPG, PNG and WebP, so the whole
+        job — decode, resize, re-encode — happens on your own device, instantly.
+      </p>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-10">
+        That design is why there is nothing to sign up for and nothing to pay: there is no
+        server bill to cover. It is also why the tool is private by construction, not just
+        by policy — your images technically cannot be seen, kept or shared.
+      </p>
+
+      <div class="space-y-4">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+          <h3 class="font-semibold text-lg mb-2">1. Drop your images</h3>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Drag files in, browse, or paste from your clipboard. Batches are fine — twenty photos compress as fast as one.</p>
+        </div>
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+          <h3 class="font-semibold text-lg mb-2">2. Tune it live</h3>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Move the quality slider, switch format, or set a max size — every image re-compresses instantly. Watch the sizes before you commit.</p>
+        </div>
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+          <h3 class="font-semibold text-lg mb-2">3. Compare, then save</h3>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Open the before/after slider on any image to check quality with your own eyes, then download one by one or all as a ZIP.</p>
+        </div>
+      </div>
+
+      <h2 class="text-3xl font-bold tracking-tight mt-14 mb-4">Why compress images at all?</h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        A modern phone photo is often 3–8 MB. That is fine in a gallery and painful everywhere
+        else: slow web pages, bounced emails, rejected form uploads, and storage that fills up
+        with near-duplicates of the same pixels. At quality 80, a photo typically loses 40–70%
+        of its size with no visible difference on screen — the data being discarded is data
+        your eyes were never going to see.
+      </p>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+        Need the right settings for a specific job — a website hero, a 100 KB form upload, a
+        product listing? The <a class="text-indigo-600 hover:underline" href="/guide">Guide</a>
+        has recommended settings for each, and the <a class="text-indigo-600 hover:underline" href="/faq">FAQ</a>
+        answers the common questions.
+      </p>
+    </section>
+  </div>
+</Layout>

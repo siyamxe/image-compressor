@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: "Is it really free and unlimited?", acceptedAnswer: { '@type': 'Answer', text: "Yes. Compression happens on your device instead of a server, so there are no accounts, no daily caps, no watermarks and no pro tier." } },
+    { '@type': 'Question', name: "What quality setting should I use?", acceptedAnswer: { '@type': 'Answer', text: "80 for almost everything \u2014 visually indistinguishable from the original in most photos, at a fraction of the size. Use 90\u201395 for print or further editing, and 50\u201365 when file size is all that matters." } },
+    { '@type': 'Question', name: "How do I compress an image to 100 KB or 200 KB?", acceptedAnswer: { '@type': 'Answer', text: "Add the image, lower the quality slider and watch the output size update live until it drops under your target. If needed, also set Max width / height to 1280 px \u2014 resizing cuts size fastest. See the Guide." } },
+    { '@type': 'Question', name: "Why did one of my images barely shrink?", acceptedAnswer: { '@type': 'Answer', text: "Some files are already well-optimized. When that happens the tool keeps your original untouched and says so, rather than handing you a larger, worse copy. Converting to WebP or lowering the max dimensions will still cut it down." } },
+    { '@type': 'Question', name: "Does compressing reduce quality?", acceptedAnswer: { '@type': 'Answer', text: "Lossy compression discards some data \u2014 but at quality 80 the difference is invisible on screen for most photos. Every result has a before/after comparison slider so you can judge with your own eyes before downloading." } },
+    { '@type': 'Question', name: "Is any metadata kept?", acceptedAnswer: { '@type': 'Answer', text: "No. Re-encoding discards all EXIF data \u2014 GPS coordinates, camera model and timestamps are gone from the output. Note that this also removes copyright/credit fields if you relied on them." } },
+    { '@type': 'Question', name: "What happens to animated GIFs and SVGs?", acceptedAnswer: { '@type': 'Answer', text: "They pass through unchanged \u2014 canvas compression would destroy them. Everything else (JPEG, PNG, WebP, AVIF, BMP) is fully compressed or converted." } },
+  ],
+};
+---
+
+<Layout title="FAQ — Image Compressor Questions, Answered" description="Is it free? Which quality setting? How do I hit 100 KB? What happens to EXIF, GIFs and SVGs? Short answers, no fine print.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqJsonLd)} />
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3" data-i18n="faqTitle">FAQ</h1>
+    <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-12" data-i18n="faqLede">Short answers, no fine print.</p>
+
+    <div class="space-y-3">
+      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
+        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq1Q">Is it really free and unlimited?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">–</span></summary>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq1A">Yes. Compression happens on your device instead of a server, so there are no accounts, no daily caps, no watermarks and no pro tier.</p>
+      </details>
+      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
+        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq2Q">What quality setting should I use?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">–</span></summary>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq2A">80 for almost everything — visually indistinguishable from the original in most photos, at a fraction of the size. Use 90–95 for print or further editing, and 50–65 when file size is all that matters.</p>
+      </details>
+      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
+        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq3Q">How do I compress an image to 100 KB or 200 KB?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">–</span></summary>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq3A">Add the image, lower the quality slider and watch the output size update live until it drops under your target. If needed, also set Max width / height to 1280 px — resizing cuts size fastest. See the Guide.</p>
+      </details>
+      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
+        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq4Q">Why did one of my images barely shrink?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">–</span></summary>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq4A">Some files are already well-optimized. When that happens the tool keeps your original untouched and says so, rather than handing you a larger, worse copy. Converting to WebP or lowering the max dimensions will still cut it down.</p>
+      </details>
+      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
+        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq5Q">Does compressing reduce quality?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">–</span></summary>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq5A">Lossy compression discards some data — but at quality 80 the difference is invisible on screen for most photos. Every result has a before/after comparison slider so you can judge with your own eyes before downloading.</p>
+      </details>
+      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
+        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq6Q">Is any metadata kept?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">–</span></summary>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq6A">No. Re-encoding discards all EXIF data — GPS coordinates, camera model and timestamps are gone from the output. Note that this also removes copyright/credit fields if you relied on them.</p>
+      </details>
+      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
+        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq7Q">What happens to animated GIFs and SVGs?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">–</span></summary>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq7A">They pass through unchanged — canvas compression would destroy them. Everything else (JPEG, PNG, WebP, AVIF, BMP) is fully compressed or converted.</p>
+      </details>
+    </div>
+  </div>
+</Layout>

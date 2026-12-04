@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page Not Found" description="That page doesn't exist. Head back to the compressor.">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+    <div class="inline-grid place-items-center w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 mb-6">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M16 21h3a2 2 0 0 0 2-2v-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
+    </div>
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4">404 — Page not found</h1>
+    <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-10">
+      That page got compressed out of existence. The tool, however, is right where you left it.
+    </p>
+    <a class="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors" href="/">
+      Open the compressor
+    </a>
+    <div class="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+      <a class="text-indigo-600 hover:underline" href="/guide">Guide</a>
+      <a class="text-indigo-600 hover:underline" href="/formats">Formats</a>
+      <a class="text-indigo-600 hover:underline" href="/faq">FAQ</a>
+      <a class="text-indigo-600 hover:underline" href="/about">About</a>
+    </div>
+  </div>
+</Layout>
