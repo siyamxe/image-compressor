@@ -46,6 +46,14 @@ const formatOptions = [
 <div class="drag-veil" id="dragVeil" data-i18n="veil">Drop images to compress</div>
 
 <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-none border border-gray-200 dark:border-gray-800 overflow-hidden" id="tool" data-preset-format={initialFormat} data-preset-maxdim={presetMaxDim > 0 ? presetMaxDim : undefined}>
+  <!-- Mode toggle -->
+  <div class="flex justify-center pt-5 px-4">
+    <div class="inline-flex rounded-full border border-gray-200 dark:border-gray-700 p-1 gap-1" role="group" aria-label="Upload mode">
+      <button type="button" id="modeSingle" class="mode-btn active">Single</button>
+      <button type="button" id="modeBulk" class="mode-btn">Bulk</button>
+    </div>
+  </div>
+
   <!-- Dropzone -->
   <div class="m-4 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50 dark:bg-gray-800/50 px-5 pt-14 pb-12 text-center cursor-pointer transition-colors hover:border-gray-900 dark:hover:border-gray-100 focus:outline-none focus:border-gray-900 dark:focus:border-gray-100" id="dropzone" tabindex="0" role="button" aria-label="Add images to compress">
     <div class="w-[52px] h-[52px] mx-auto mb-4 rounded-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 grid place-items-center">
@@ -55,7 +63,7 @@ const formatOptions = [
     <p class="text-gray-500 dark:text-gray-400 text-[0.93rem] mb-6" data-i18n="dzSub">or paste from your clipboard (Ctrl/Cmd + V)</p>
     <button class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors" id="pickBtn" type="button" data-i18n="dzSelect">Select files</button>
     <div class="mt-5 text-xs text-gray-400 tracking-widest font-medium">JPG · PNG · WebP · GIF · AVIF · BMP · SVG</div>
-    <input type="file" id="fileInput" accept="image/*" multiple hidden />
+    <input type="file" id="fileInput" accept="image/*" hidden />
   </div>
 
   <!-- Settings -->
@@ -80,7 +88,7 @@ const formatOptions = [
           <option value={o.fmt} selected={initialFormat === o.fmt} data-i18n={o.i18n}>{o.label}</option>
         ))}
       </select>
-      <p class="text-[0.8rem] text-gray-400 leading-relaxed mt-2" id="formatNote">{FORMAT_NOTES[initialFormat]}</p>
+
     </div>
     <div>
       <label for="maxDim" class="block text-sm font-semibold mb-2.5" data-i18n="setMaxDim">Max width / height</label>
@@ -92,8 +100,12 @@ const formatOptions = [
         <option value="1600" selected={presetMaxDim === 1600} data-i18n="dimHero">1600 px — web hero</option>
         <option value="1280" selected={presetMaxDim === 1280} data-i18n="dimBlog">1280 px — blog / email</option>
         <option value="800" selected={presetMaxDim === 800} data-i18n="dimThumb">800 px — thumbnail</option>
+        <option value="custom">Custom size…</option>
       </select>
-      <p class="text-[0.8rem] text-gray-400 leading-relaxed mt-2" data-i18n="dimNote">Resizing oversized phone photos cuts size faster than anything else.</p>
+      <div id="customSize" class="hidden mt-3 flex gap-2">
+        <input type="number" id="customW" min="1" inputmode="numeric" placeholder="Width px" class="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.9rem] font-medium" aria-label="Custom width in pixels" />
+        <input type="number" id="customH" min="1" inputmode="numeric" placeholder="Height px" class="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.9rem] font-medium" aria-label="Custom height in pixels" />
+      </div>
     </div>
   </div>
 
@@ -142,6 +154,10 @@ const formatOptions = [
   #dropzone.dragging { border-color: #111827; background: #f3f4f6; }
   .dark #dropzone.dragging { border-color: #f9fafb; background: rgba(249, 250, 251, 0.08); }
 
+  .mode-btn { border: 0; background: transparent; color: #6b7280; font-weight: 600; font-size: 0.85rem; padding: 7px 24px; border-radius: 999px; cursor: pointer; transition: color .15s, background-color .15s; }
+  .mode-btn.active { background: #111827; color: #fff; }
+  .dark .mode-btn { color: #9ca3af; }
+  .dark .mode-btn.active { background: #f9fafb; color: #111827; }
   .preset { border: 1px solid #e5e7eb; background: transparent; color: #6b7280; border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 500; min-height: 2rem; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s, background-color .15s; }
   .preset:hover { color: #111827; border-color: #d1d5db; }
   .preset.active { background: #111827; color: #fff; border-color: #111827; }
@@ -221,7 +237,8 @@ var $ = function (id) { return document.getElementById(id); };
             formatSel = $("formatSel"), formatNote = $("formatNote"), maxDimSel = $("maxDim"),
             toast = $("toast"), dragVeil = $("dragVeil");
 
-        var settings = { quality: 80, format: (document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-format")) || "auto", maxDim: parseInt((document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-maxdim")) || "0", 10) || 0 };
+        var settings = { quality: 80, format: (document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-format")) || "auto", maxDim: parseInt((document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-maxdim")) || "0", 10) || 0, customW: 0, customH: 0 };
+        var mode = "single";
         var items = [];
         var uid = 0;
         var recompressTimer = null;
@@ -307,7 +324,12 @@ var $ = function (id) { return document.getElementById(id); };
 
         function addFiles(fileListIn) {
           var added = 0;
-          Array.prototype.forEach.call(fileListIn, function (file) {
+          var list = fileListIn;
+          if (mode === "single") {
+            items.slice().forEach(removeItem);
+            list = Array.prototype.slice.call(fileListIn, 0, 1);
+          }
+          Array.prototype.forEach.call(list, function (file) {
             if (!file.type || file.type.indexOf("image/") !== 0) return;
             var item = {
               id: ++uid,
@@ -387,6 +409,12 @@ var $ = function (id) { return document.getElementById(id); };
             if (settings.maxDim > 0) {
               var maxSide = Math.max(img.naturalWidth, img.naturalHeight);
               if (maxSide > settings.maxDim) scale = settings.maxDim / maxSide;
+            }
+            if (settings.customW > 0 || settings.customH > 0) {
+              var cs = 1;
+              if (settings.customW > 0 && img.naturalWidth > settings.customW) cs = Math.min(cs, settings.customW / img.naturalWidth);
+              if (settings.customH > 0 && img.naturalHeight > settings.customH) cs = Math.min(cs, settings.customH / img.naturalHeight);
+              scale = Math.min(scale, cs);
             }
             var w = Math.max(1, Math.round(img.naturalWidth * scale));
             var h = Math.max(1, Math.round(img.naturalHeight * scale));
@@ -632,14 +660,44 @@ var $ = function (id) { return document.getElementById(id); };
 
         formatSel.addEventListener("change", function () {
           settings.format = formatSel.value;
-          formatNote.textContent = t(FORMAT_NOTE_KEYS[settings.format]);
           scheduleRecompress();
         });
 
         maxDimSel.addEventListener("change", function () {
-          settings.maxDim = parseInt(maxDimSel.value, 10);
+          var customBox = $("customSize");
+          if (maxDimSel.value === "custom") {
+            settings.maxDim = 0;
+            if (customBox) customBox.classList.remove("hidden");
+          } else {
+            settings.maxDim = parseInt(maxDimSel.value, 10) || 0;
+            settings.customW = 0;
+            settings.customH = 0;
+            if (customBox) customBox.classList.add("hidden");
+          }
           scheduleRecompress();
         });
+
+        ["customW", "customH"].forEach(function (id) {
+          var el = $(id);
+          if (!el) return;
+          el.addEventListener("input", function () {
+            settings[id] = parseInt(el.value, 10) || 0;
+            scheduleRecompress();
+          });
+        });
+
+        function setMode(next) {
+          mode = next;
+          $("modeSingle").classList.toggle("active", mode === "single");
+          $("modeBulk").classList.toggle("active", mode === "bulk");
+          fileInput.multiple = mode === "bulk";
+          if (mode === "single" && items.length > 1) {
+            items.slice(1).forEach(removeItem);
+          }
+        }
+        $("modeSingle").addEventListener("click", function () { setMode("single"); });
+        $("modeBulk").addEventListener("click", function () { setMode("bulk"); });
+        fileInput.multiple = false;
 
         /* Format-page presets */
         document.querySelectorAll("[data-preset]").forEach(function (btn) {
@@ -649,7 +707,6 @@ var $ = function (id) { return document.getElementById(id); };
               var fmt = preset === "webp" ? "image/webp" : "image/jpeg";
               settings.format = fmt;
               formatSel.value = fmt;
-              formatNote.textContent = t(FORMAT_NOTE_KEYS[fmt]);
             }
             if (preset === "resize1280") {
               settings.maxDim = 1280;
