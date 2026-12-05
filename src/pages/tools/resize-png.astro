@@ -14,7 +14,7 @@ import Compressor from '../../components/Compressor.astro';
 
     <!-- Header -->
     <div class="text-center mb-10">
-      <div class="inline-grid place-items-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 mb-5">
+      <div class="inline-grid place-items-center w-14 h-14 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 mb-5">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>
       </div>
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Resize PNG</h1>
@@ -44,7 +44,7 @@ import Compressor from '../../components/Compressor.astro';
       <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
         <h2 class="font-semibold text-xl mb-3">Resizing vs compressing a PNG</h2>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">They solve different problems. <strong>Resizing</strong> changes the dimensions — fewer pixels. <strong>Compressing</strong> keeps the dimensions and cuts the bytes, for PNG mainly by trimming the color palette below quality 100.</p>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">If a PNG will be displayed smaller than its real size, resize first — it is the bigger lever by far, and the file gets smaller as a side effect. If the dimensions are already right and only the weight is wrong, head to <a class="text-indigo-600 hover:underline" href="/tools/compress-png">Compress PNG</a> instead. Most oversized screenshots want both.</p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">If a PNG will be displayed smaller than its real size, resize first — it is the bigger lever by far, and the file gets smaller as a side effect. If the dimensions are already right and only the weight is wrong, head to <a class="font-medium text-gray-900 dark:text-gray-100 underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4 hover:decoration-gray-900 dark:hover:decoration-gray-100 transition-colors" href="/tools/compress-png">Compress PNG</a> instead. Most oversized screenshots want both.</p>
       </div>
       <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
         <h2 class="font-semibold text-xl mb-3">Transparency stays transparent</h2>

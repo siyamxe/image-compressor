@@ -39,10 +39,10 @@ const formatButtons = [
 
 <div class="drag-veil" id="dragVeil" data-i18n="veil">Drop images to compress</div>
 
-<div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden" id="tool" data-preset-format={initialFormat} data-preset-maxdim={presetMaxDim > 0 ? presetMaxDim : undefined}>
+<div class="bg-white dark:bg-gray-900 rounded-2xl shadow-none border border-gray-200 dark:border-gray-800 overflow-hidden" id="tool" data-preset-format={initialFormat} data-preset-maxdim={presetMaxDim > 0 ? presetMaxDim : undefined}>
   <!-- Dropzone -->
-  <div class="m-4 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-800/50 px-5 pt-14 pb-12 text-center cursor-pointer transition-colors hover:border-indigo-500 focus:outline-none focus:border-indigo-500" id="dropzone" tabindex="0" role="button" aria-label="Add images to compress">
-    <div class="w-[52px] h-[52px] mx-auto mb-4 rounded-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-indigo-600 grid place-items-center shadow-sm">
+  <div class="m-4 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50 dark:bg-gray-800/50 px-5 pt-14 pb-12 text-center cursor-pointer transition-colors hover:border-gray-900 dark:hover:border-gray-100 focus:outline-none focus:border-gray-900 dark:focus:border-gray-100" id="dropzone" tabindex="0" role="button" aria-label="Add images to compress">
+    <div class="w-[52px] h-[52px] mx-auto mb-4 rounded-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 grid place-items-center">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
     </div>
     <h2 class="text-xl font-semibold tracking-tight mb-1" data-i18n="dzTitle">Drop your images here</h2>
@@ -57,9 +57,9 @@ const formatButtons = [
     <div>
       <div class="flex justify-between items-baseline mb-2.5">
         <label for="quality" class="text-sm font-semibold" data-i18n="setQuality">Quality</label>
-        <span class="font-mono text-[0.95rem] text-indigo-600 font-semibold" id="qualityVal">80</span>
+        <span class="font-mono text-[0.95rem] text-gray-900 dark:text-gray-100 font-semibold" id="qualityVal">80</span>
       </div>
-      <input type="range" id="quality" min="10" max="100" step="1" value="80" class="w-full accent-indigo-600 h-7 cursor-pointer" />
+      <input type="range" id="quality" min="10" max="100" step="1" value="80" class="w-full accent-gray-900 dark:accent-gray-100 h-7 cursor-pointer" />
       <div class="flex justify-between text-xs text-gray-400 mt-0.5"><span data-i18n="setSmaller">Smaller file</span><span data-i18n="setSharper">Sharper image</span></div>
       <div class="flex gap-1.5 mt-3 flex-wrap">
         <button type="button" class="preset" data-q="50" data-i18n="presetSmall">Smallest · 50</button>
@@ -78,7 +78,7 @@ const formatButtons = [
     </div>
     <div>
       <label for="maxDim" class="block text-sm font-semibold mb-2.5" data-i18n="setMaxDim">Max width / height</label>
-      <select id="maxDim" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-[0.92rem] font-medium">
+      <select id="maxDim" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium">
         <option value="0" selected={presetMaxDim === 0} data-i18n="dimOriginal">Original size</option>
         <option value="3840" selected={presetMaxDim === 3840}>3840 px — 4K</option>
         <option value="2560" selected={presetMaxDim === 2560}>2560 px — QHD</option>
@@ -133,8 +133,8 @@ const formatButtons = [
      The client JS creates file rows and toggles these class names. */
   .results { display: none; }
   .results.show { display: block; }
-  #dropzone.dragging { border-color: #4f46e5; background: #eef2ff; }
-  .dark #dropzone.dragging { background: rgba(79, 70, 229, 0.15); }
+  #dropzone.dragging { border-color: #111827; background: #f3f4f6; }
+  .dark #dropzone.dragging { border-color: #f9fafb; background: rgba(249, 250, 251, 0.08); }
 
   .preset { border: 1px solid #e5e7eb; background: transparent; color: #6b7280; border-radius: 999px; padding: 5px 13px; font-size: 0.8rem; font-weight: 500; min-height: 2rem; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
   .preset:hover { color: #111827; border-color: #d1d5db; }
@@ -176,7 +176,8 @@ const formatButtons = [
   .dark .icon-btn { border-color: #374151; color: #9ca3af; }
   .dark .icon-btn:hover { border-color: #4b5563; color: #fff; }
   .dark .icon-btn.primary { background: #f9fafb; border-color: #f9fafb; color: #111827; }
-  .spinner { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid #d1d5db; border-top-color: #4f46e5; animation: ic-spin .7s linear infinite; }
+  .spinner { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid #d1d5db; border-top-color: #111827; animation: ic-spin .7s linear infinite; }
+  .dark .spinner { border-color: #374151; border-top-color: #f9fafb; }
   @keyframes ic-spin { to { transform: rotate(360deg); } }
   .working { display: flex; align-items: center; gap: 8px; color: #6b7280; font-size: 0.88rem; }
 
@@ -197,8 +198,8 @@ const formatButtons = [
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 80px); background: #111827; color: #fff; padding: 11px 18px; border-radius: 999px; font-weight: 500; font-size: 0.9rem; z-index: 70; transition: transform .25s, opacity .25s; max-width: 90vw; text-align: center; opacity: 0; pointer-events: none; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
   .dark .toast { background: #f9fafb; color: #111827; }
   .toast.show { transform: translate(-50%, 0); opacity: 1; }
-  .drag-veil { position: fixed; inset: 0; z-index: 55; display: none; place-items: center; background: rgba(255,255,255,.85); backdrop-filter: blur(4px); border: 2px dashed #4f46e5; pointer-events: none; font-weight: 600; font-size: 1.2rem; }
-  .dark .drag-veil { background: rgba(0,0,0,.85); }
+  .drag-veil { position: fixed; inset: 0; z-index: 55; display: none; place-items: center; background: rgba(255,255,255,.85); backdrop-filter: blur(4px); border: 2px dashed #111827; pointer-events: none; font-weight: 600; font-size: 1.2rem; }
+  .dark .drag-veil { background: rgba(0,0,0,.85); border-color: #f9fafb; }
   .drag-veil.show { display: grid; }
 
   @media (max-width: 760px) {
