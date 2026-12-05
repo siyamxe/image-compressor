@@ -16,6 +16,14 @@ const formatButtons = [
 
 <div class="drag-veil" id="cv-dragVeil">Drop images to convert</div>
 
+<!-- Mode toggle: outside the tool card, top-left -->
+<div class="flex justify-start mb-3">
+  <div class="inline-flex rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-1 gap-1" role="group" aria-label="Upload mode">
+    <button type="button" id="cv-modeSingle" class="mode-btn active">Single</button>
+    <button type="button" id="cv-modeBulk" class="mode-btn">Bulk</button>
+  </div>
+</div>
+
 <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-none border border-gray-200 dark:border-gray-800 overflow-hidden" id="cv-tool">
   <!-- Dropzone -->
   <div class="m-4 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50 dark:bg-gray-800/50 px-5 pt-14 pb-12 text-center cursor-pointer transition-colors hover:border-gray-900 dark:hover:border-gray-100 focus:outline-none focus:border-gray-900 dark:focus:border-gray-100" id="cv-dropzone" tabindex="0" role="button" aria-label="Add images to convert">
@@ -26,11 +34,11 @@ const formatButtons = [
     <p class="text-gray-500 dark:text-gray-400 text-[0.93rem] mb-6">or paste from your clipboard (Ctrl/Cmd + V)</p>
     <button class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors" id="cv-pickBtn" type="button">Select files</button>
     <div class="mt-5 text-xs text-gray-400 tracking-widest font-medium">JPG · PNG · WebP · GIF · AVIF · BMP · SVG</div>
-    <input type="file" id="cv-fileInput" accept="image/*" multiple hidden />
+    <input type="file" id="cv-fileInput" accept="image/*" hidden />
   </div>
 
   <!-- Settings -->
-  <div class="border-t border-gray-100 dark:border-gray-800 px-4 sm:px-8 py-7 grid gap-8 md:grid-cols-3">
+  <div class="border-t border-gray-100 dark:border-gray-800 px-4 sm:px-8 py-7 grid gap-8 md:grid-cols-2">
     <div>
       <span class="block text-sm font-semibold mb-2.5">Convert to</span>
       <div class="seg" id="cv-formatSeg" role="group" aria-label="Target format">
@@ -38,7 +46,6 @@ const formatButtons = [
           <button type="button" data-fmt={b.fmt} class={b.fmt === 'image/png' ? 'active' : undefined}>{b.label}</button>
         ))}
       </div>
-      <p class="text-[0.8rem] text-gray-400 leading-relaxed mt-2" id="cv-formatNote">PNG is lossless — transparency and every pixel preserved.</p>
     </div>
     <div>
       <div class="flex justify-between items-baseline mb-2.5">
@@ -47,11 +54,6 @@ const formatButtons = [
       </div>
       <input type="range" id="cv-quality" min="10" max="100" step="1" value="90" class="w-full accent-gray-900 dark:accent-gray-100 h-7 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" />
       <div class="flex justify-between text-xs text-gray-400 mt-0.5"><span>Smaller file</span><span>Sharper image</span></div>
-      <p class="text-[0.8rem] text-gray-400 leading-relaxed mt-2" id="cv-qualityNote">PNG is lossless — quality doesn't apply.</p>
-    </div>
-    <div>
-      <span class="block text-sm font-semibold mb-2.5">Good to know</span>
-      <p class="text-[0.92rem] text-gray-500 dark:text-gray-400 leading-relaxed" id="cv-bgNote">Converting happens on your device — nothing is uploaded. JPG has no transparency, so transparent areas become white when you convert to JPG.</p>
     </div>
   </div>
 
@@ -79,6 +81,10 @@ const formatButtons = [
   #cv-dropzone.dragging { border-color: #111827; background: #f3f4f6; }
   .dark #cv-dropzone.dragging { border-color: #f9fafb; background: rgba(249, 250, 251, 0.08); }
 
+  .mode-btn { border: 0; background: transparent; color: #6b7280; font-weight: 600; font-size: 0.82rem; padding: 6px 18px; border-radius: 999px; cursor: pointer; transition: color .15s, background-color .15s; }
+  .mode-btn.active { background: #111827; color: #fff; }
+  .dark .mode-btn { color: #9ca3af; }
+  .dark .mode-btn.active { background: #f9fafb; color: #111827; }
   .seg { display: flex; border: 1px solid #d1d5db; border-radius: 10px; overflow: hidden; }
   .seg button { flex: 1; border: 0; background: transparent; color: #6b7280; font-weight: 500; font-size: 0.88rem; padding: 9px 4px; min-height: 2.5rem; cursor: pointer; transition: background-color .15s, color .15s; }
   .seg button + button { border-left: 1px solid #e5e7eb; }
@@ -139,7 +145,7 @@ const formatButtons = [
     var $ = function (id) { return document.getElementById(id); };
     var dropzone = $("cv-dropzone"), fileInput = $("cv-fileInput"), fileList = $("cv-fileList"),
         results = $("cv-results"), qualityInput = $("cv-quality"), qualityVal = $("cv-qualityVal"),
-        qualityNote = $("cv-qualityNote"), formatSeg = $("cv-formatSeg"), formatNote = $("cv-formatNote"),
+        formatSeg = $("cv-formatSeg"),
         toast = $("cv-toast"), dragVeil = $("cv-dragVeil");
 
     var settings = { format: "image/png", quality: 90 };
@@ -187,9 +193,15 @@ const formatButtons = [
       return dot > 0 ? name.slice(0, dot) : name;
     }
 
+    var mode = "single";
     function addFiles(fileListIn) {
       var added = 0;
-      Array.prototype.forEach.call(fileListIn, function (file) {
+      var list = fileListIn;
+      if (mode === "single") {
+        items.slice().forEach(removeItem);
+        list = Array.prototype.slice.call(fileListIn, 0, 1);
+      }
+      Array.prototype.forEach.call(list, function (file) {
         if (!file.type || file.type.indexOf("image/") !== 0) return;
         var item = {
           id: ++uid,
@@ -436,8 +448,6 @@ const formatButtons = [
     }
 
     function updateFormatUI() {
-      formatNote.textContent = FORMAT_NOTES[settings.format];
-      qualityNote.textContent = QUALITY_NOTES[settings.format];
       qualityInput.disabled = settings.format === "image/png";
     }
 
@@ -449,6 +459,19 @@ const formatButtons = [
       updateFormatUI();
       scheduleReprocess();
     });
+
+    function setMode(next) {
+      mode = next;
+      $("cv-modeSingle").classList.toggle("active", mode === "single");
+      $("cv-modeBulk").classList.toggle("active", mode === "bulk");
+      fileInput.multiple = mode === "bulk";
+      if (mode === "single" && items.length > 1) {
+        items.slice(1).forEach(removeItem);
+      }
+    }
+    $("cv-modeSingle").addEventListener("click", function () { setMode("single"); });
+    $("cv-modeBulk").addEventListener("click", function () { setMode("bulk"); });
+    fileInput.multiple = false;
 
     qualityInput.addEventListener("input", function () {
       settings.quality = parseInt(qualityInput.value, 10);

@@ -8,7 +8,7 @@
  * Compressor). Labels are English-only for v1 (no i18n keys exist for it).
  */
 const formatButtons = [
-  { fmt: 'auto', label: 'Keep original' },
+  { fmt: 'auto', label: 'Original' },
   { fmt: 'image/png', label: 'PNG' },
   { fmt: 'image/jpeg', label: 'JPG' },
   { fmt: 'image/webp', label: 'WebP' },
@@ -16,6 +16,14 @@ const formatButtons = [
 ---
 
 <div class="drag-veil" id="rz-dragVeil">Drop images to resize</div>
+
+<!-- Mode toggle: outside the tool card, top-left -->
+<div class="flex justify-start mb-3">
+  <div class="inline-flex rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-1 gap-1" role="group" aria-label="Upload mode">
+    <button type="button" id="rz-modeSingle" class="mode-btn active">Single</button>
+    <button type="button" id="rz-modeBulk" class="mode-btn">Bulk</button>
+  </div>
+</div>
 
 <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-none border border-gray-200 dark:border-gray-800 overflow-hidden" id="rz-tool">
   <!-- Dropzone -->
@@ -27,7 +35,7 @@ const formatButtons = [
     <p class="text-gray-500 dark:text-gray-400 text-[0.93rem] mb-6">or paste from your clipboard (Ctrl/Cmd + V)</p>
     <button class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors" id="rz-pickBtn" type="button">Select files</button>
     <div class="mt-5 text-xs text-gray-400 tracking-widest font-medium">JPG · PNG · WebP · GIF · AVIF · BMP · SVG</div>
-    <input type="file" id="rz-fileInput" accept="image/*" multiple hidden />
+    <input type="file" id="rz-fileInput" accept="image/*" hidden />
   </div>
 
   <!-- Settings -->
@@ -52,7 +60,7 @@ const formatButtons = [
         <button type="button" class="preset" data-scale="75">75%</button>
         <button type="button" class="preset" data-scale="100">100%</button>
       </div>
-      <p class="text-[0.8rem] text-gray-400 leading-relaxed mt-2">Scales every image by the same percentage, whatever its size.</p>
+
     </div>
     <div>
       <span class="block text-sm font-semibold mb-2.5">Output format</span>
@@ -61,7 +69,7 @@ const formatButtons = [
           <button type="button" data-fmt={b.fmt} class={b.fmt === 'auto' ? 'active' : undefined}>{b.label}</button>
         ))}
       </div>
-      <p class="text-[0.8rem] text-gray-400 leading-relaxed mt-2" id="rz-formatNote">Keeps each file's own format.</p>
+
     </div>
   </div>
 
@@ -96,6 +104,10 @@ const formatButtons = [
   .dark .preset:hover { color: #fff; border-color: #4b5563; }
   .dark .preset.active { background: #f9fafb; color: #111827; border-color: #f9fafb; }
 
+  .mode-btn { border: 0; background: transparent; color: #6b7280; font-weight: 600; font-size: 0.82rem; padding: 6px 18px; border-radius: 999px; cursor: pointer; transition: color .15s, background-color .15s; }
+  .mode-btn.active { background: #111827; color: #fff; }
+  .dark .mode-btn { color: #9ca3af; }
+  .dark .mode-btn.active { background: #f9fafb; color: #111827; }
   .seg { display: flex; border: 1px solid #d1d5db; border-radius: 10px; overflow: hidden; }
   .seg button { flex: 1; border: 0; background: transparent; color: #6b7280; font-weight: 500; font-size: 0.88rem; padding: 9px 4px; min-height: 2.5rem; cursor: pointer; transition: background-color .15s, color .15s; }
   .seg button + button { border-left: 1px solid #e5e7eb; }
@@ -156,7 +168,7 @@ const formatButtons = [
     var $ = function (id) { return document.getElementById(id); };
     var dropzone = $("rz-dropzone"), fileInput = $("rz-fileInput"), fileList = $("rz-fileList"),
         results = $("rz-results"), widthInput = $("rz-width"), heightInput = $("rz-height"),
-        lockInput = $("rz-lock"), formatSeg = $("rz-formatSeg"), formatNote = $("rz-formatNote"),
+        lockInput = $("rz-lock"), formatSeg = $("rz-formatSeg"),
         toast = $("rz-toast"), dragVeil = $("rz-dragVeil");
 
     /* scalePct > 0 means the last sizing choice was a percentage preset:
@@ -230,9 +242,15 @@ const formatButtons = [
       }
     }
 
+    var mode = "single";
     function addFiles(fileListIn) {
       var added = 0;
-      Array.prototype.forEach.call(fileListIn, function (file) {
+      var list = fileListIn;
+      if (mode === "single") {
+        items.slice().forEach(removeItem);
+        list = Array.prototype.slice.call(fileListIn, 0, 1);
+      }
+      Array.prototype.forEach.call(list, function (file) {
         if (!file.type || file.type.indexOf("image/") !== 0) return;
         var item = {
           id: ++uid,
@@ -546,9 +564,21 @@ const formatButtons = [
       if (!btn) return;
       settings.format = btn.getAttribute("data-fmt");
       formatSeg.querySelectorAll("button").forEach(function (b) { b.classList.toggle("active", b === btn); });
-      formatNote.textContent = FORMAT_NOTES[settings.format];
       scheduleReprocess();
     });
+
+    function setMode(next) {
+      mode = next;
+      $("rz-modeSingle").classList.toggle("active", mode === "single");
+      $("rz-modeBulk").classList.toggle("active", mode === "bulk");
+      fileInput.multiple = mode === "bulk";
+      if (mode === "single" && items.length > 1) {
+        items.slice(1).forEach(removeItem);
+      }
+    }
+    $("rz-modeSingle").addEventListener("click", function () { setMode("single"); });
+    $("rz-modeBulk").addEventListener("click", function () { setMode("bulk"); });
+    fileInput.multiple = false;
 
     $("rz-pickBtn").addEventListener("click", function (e) {
       e.stopPropagation();
