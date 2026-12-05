@@ -45,10 +45,10 @@ const formatOptions = [
 
 <div class="drag-veil" id="dragVeil" data-i18n="veil">Drop images to compress</div>
 
-<div class="bg-white dark:bg-gray-900 rounded-2xl shadow-none border border-gray-200 dark:border-gray-800 overflow-hidden" id="tool" data-preset-format={initialFormat} data-preset-maxdim={presetMaxDim > 0 ? presetMaxDim : undefined}>
-  <!-- Mode toggle -->
-  <div class="flex justify-center pt-5 px-4">
-    <div class="inline-flex rounded-full border border-gray-200 dark:border-gray-700 p-1 gap-1" role="group" aria-label="Upload mode">
+<div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-none border border-gray-200 dark:border-gray-800 overflow-hidden" id="tool" data-preset-format={initialFormat} data-preset-maxdim={presetMaxDim > 0 ? presetMaxDim : undefined}>
+  <!-- Mode toggle: floats at the top-left, takes no layout space -->
+  <div class="absolute top-4 left-4 z-10">
+    <div class="inline-flex rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-1 gap-1" role="group" aria-label="Upload mode">
       <button type="button" id="modeSingle" class="mode-btn active">Single</button>
       <button type="button" id="modeBulk" class="mode-btn">Bulk</button>
     </div>
@@ -154,7 +154,7 @@ const formatOptions = [
   #dropzone.dragging { border-color: #111827; background: #f3f4f6; }
   .dark #dropzone.dragging { border-color: #f9fafb; background: rgba(249, 250, 251, 0.08); }
 
-  .mode-btn { border: 0; background: transparent; color: #6b7280; font-weight: 600; font-size: 0.85rem; padding: 7px 24px; border-radius: 999px; cursor: pointer; transition: color .15s, background-color .15s; }
+  .mode-btn { border: 0; background: transparent; color: #6b7280; font-weight: 600; font-size: 0.82rem; padding: 6px 18px; border-radius: 999px; cursor: pointer; transition: color .15s, background-color .15s; }
   .mode-btn.active { background: #111827; color: #fff; }
   .dark .mode-btn { color: #9ca3af; }
   .dark .mode-btn.active { background: #f9fafb; color: #111827; }
