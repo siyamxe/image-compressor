@@ -3,9 +3,9 @@ const year = new Date().getFullYear();
 const tools = [
   { href: '/tools', label: 'All Tools' },
   { href: '/', label: 'PNG Resizer' },
+  { href: '/tools/compress-png', label: 'Compress PNG' },
   { href: '/tools/image-resizer', label: 'Image Resizer' },
   { href: '/tools/image-converter', label: 'Image Converter' },
-  { href: '/tools/compress-png', label: 'Compress PNG' },
 ];
 const pages = [
   { href: '/guide', label: 'Guide' },
@@ -68,14 +68,8 @@ const company = [
   </div>
 
   <div class="border-t border-gray-800 dark:border-gray-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-sm">
       <p>© {year} PNG Resizer. All rights reserved.</p>
-      <nav class="flex gap-6" aria-label="Legal">
-        <a class="hover:text-white transition-colors" href="/privacy-policy">Privacy</a>
-        <a class="hover:text-white transition-colors" href="/terms">Terms</a>
-        <a class="hover:text-white transition-colors" href="/contact">Contact</a>
-        <a class="hover:text-white transition-colors" href="/about">About</a>
-      </nav>
     </div>
   </div>
 </footer>
