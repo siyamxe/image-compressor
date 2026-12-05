@@ -10,12 +10,14 @@ const currentPath = Astro.url.pathname;
 const isActive = (href: string) =>
   href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 
-const toolsMenu = [
-  { href: '/', label: 'PNG Resizer', desc: 'Resize and compress PNGs' },
-  { href: '/tools/image-resizer', label: 'Image Resizer', desc: 'Exact pixel dimensions or scale by %' },
-  { href: '/tools/image-converter', label: 'Image Converter', desc: 'Convert JPG, PNG and WebP' },
-  { href: '/tools/compress-png', label: 'Compress PNG', desc: 'Shrink PNG size, same dimensions' },
-  { href: '/tools/resize-png', label: 'Resize PNG', desc: 'Preset sizes for PNG files' },
+const pngTools = [
+  { href: '/', label: 'PNG Resizer' },
+  { href: '/tools/compress-png', label: 'Compress PNG' },
+  { href: '/tools/resize-png', label: 'Resize PNG' },
+];
+const imageTools = [
+  { href: '/tools/image-resizer', label: 'Image Resizer' },
+  { href: '/tools/image-converter', label: 'Image Converter' },
 ];
 ---
 
@@ -49,13 +51,21 @@ const toolsMenu = [
               </a>
               <!-- Tools dropdown: opens on hover -->
               <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block z-50">
-                <div class="w-72 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xl shadow-gray-900/5 p-2">
-                  {toolsMenu.map((tool) => (
-                    <a href={tool.href} class="block px-3 py-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                      <span class="block text-sm font-semibold text-gray-900 dark:text-white">{tool.label}</span>
-                      <span class="block text-[0.8rem] text-gray-500 dark:text-gray-400 mt-0.5">{tool.desc}</span>
-                    </a>
-                  ))}
+                <div class="w-[24rem] rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xl shadow-gray-900/5 p-2">
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <p class="px-3 pt-2 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">PNG</p>
+                      {pngTools.map((tool) => (
+                        <a href={tool.href} class="block px-3 py-2 rounded-xl text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800 transition-colors">{tool.label}</a>
+                      ))}
+                    </div>
+                    <div>
+                      <p class="px-3 pt-2 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">Image</p>
+                      {imageTools.map((tool) => (
+                        <a href={tool.href} class="block px-3 py-2 rounded-xl text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800 transition-colors">{tool.label}</a>
+                      ))}
+                    </div>
+                  </div>
                   <div class="border-t border-gray-100 dark:border-gray-800 mt-1.5 pt-1.5">
                     <a href="/tools" class="block px-3 py-2 rounded-xl text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">View all tools →</a>
                   </div>
@@ -125,7 +135,14 @@ const toolsMenu = [
           </a>
           {link.href === '/tools' && (
             <div class="flex flex-col mb-1">
-              {toolsMenu.map((tool) => (
+              <p class="px-3 pt-2 pb-0.5 pl-6 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">PNG</p>
+              {pngTools.map((tool) => (
+                <a href={tool.href} class="px-3 py-2 pl-6 rounded-lg text-[0.83rem] text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
+                  {tool.label}
+                </a>
+              ))}
+              <p class="px-3 pt-2 pb-0.5 pl-6 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">Image</p>
+              {imageTools.map((tool) => (
                 <a href={tool.href} class="px-3 py-2 pl-6 rounded-lg text-[0.83rem] text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
                   {tool.label}
                 </a>
