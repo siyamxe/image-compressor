@@ -20,12 +20,12 @@ const imageTools = [
     </div>
 
     <!-- Two columns: PNG first, then Image -->
-    <div class="grid sm:grid-cols-2 gap-x-12 gap-y-10">
+    <div class="grid sm:grid-cols-2 gap-x-6 gap-y-10">
       <div>
-        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500 mb-2">PNG</p>
-        <div class="divide-y divide-gray-200 dark:divide-gray-800 border-t border-b border-gray-200 dark:border-gray-800">
+        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500 mb-3">PNG</p>
+        <div class="flex flex-col gap-3">
           {pngTools.map((t) => (
-            <a href={t.href} class="flex items-center justify-between gap-6 py-4 group">
+            <a href={t.href} class="flex items-center justify-between gap-6 px-5 py-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-gray-400 dark:hover:border-gray-600 transition-colors group">
               <h3 class="font-semibold text-[1.02rem]">{t.label}</h3>
               <span class="text-gray-300 dark:text-gray-600 group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors text-lg leading-none shrink-0" aria-hidden="true">→</span>
             </a>
@@ -33,10 +33,10 @@ const imageTools = [
         </div>
       </div>
       <div>
-        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500 mb-2">Image</p>
-        <div class="divide-y divide-gray-200 dark:divide-gray-800 border-t border-b border-gray-200 dark:border-gray-800">
+        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500 mb-3">Image</p>
+        <div class="flex flex-col gap-3">
           {imageTools.map((t) => (
-            <a href={t.href} class="flex items-center justify-between gap-6 py-4 group">
+            <a href={t.href} class="flex items-center justify-between gap-6 px-5 py-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-gray-400 dark:hover:border-gray-600 transition-colors group">
               <h3 class="font-semibold text-[1.02rem]">{t.label}</h3>
               <span class="text-gray-300 dark:text-gray-600 group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors text-lg leading-none shrink-0" aria-hidden="true">→</span>
             </a>
