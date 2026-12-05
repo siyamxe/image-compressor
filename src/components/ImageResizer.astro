@@ -1,0 +1,597 @@
+---
+/**
+ * ImageResizer — a dedicated resizing tool, sibling of Compressor.
+ * Distinct job: exact output dimensions (pixels or percentage), any format.
+ * All element IDs are rz- prefixed so this component can never collide with
+ * Compressor's IDs. Dynamic rows reuse Compressor's class vocabulary, so the
+ * needed global styles are carried here (the resizer page does not load
+ * Compressor). Labels are English-only for v1 (no i18n keys exist for it).
+ */
+const formatButtons = [
+  { fmt: 'auto', label: 'Keep original' },
+  { fmt: 'image/png', label: 'PNG' },
+  { fmt: 'image/jpeg', label: 'JPG' },
+  { fmt: 'image/webp', label: 'WebP' },
+];
+---
+
+<div class="drag-veil" id="rz-dragVeil">Drop images to resize</div>
+
+<div class="bg-white dark:bg-gray-900 rounded-2xl shadow-none border border-gray-200 dark:border-gray-800 overflow-hidden" id="rz-tool">
+  <!-- Dropzone -->
+  <div class="m-4 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50 dark:bg-gray-800/50 px-5 pt-14 pb-12 text-center cursor-pointer transition-colors hover:border-gray-900 dark:hover:border-gray-100 focus:outline-none focus:border-gray-900 dark:focus:border-gray-100" id="rz-dropzone" tabindex="0" role="button" aria-label="Add images to resize">
+    <div class="w-[52px] h-[52px] mx-auto mb-4 rounded-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 grid place-items-center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+    </div>
+    <h2 class="text-xl font-semibold tracking-tight mb-1">Drop your images here</h2>
+    <p class="text-gray-500 dark:text-gray-400 text-[0.93rem] mb-6">or paste from your clipboard (Ctrl/Cmd + V)</p>
+    <button class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors" id="rz-pickBtn" type="button">Select files</button>
+    <div class="mt-5 text-xs text-gray-400 tracking-widest font-medium">JPG · PNG · WebP · GIF · AVIF · BMP · SVG</div>
+    <input type="file" id="rz-fileInput" accept="image/*" multiple hidden />
+  </div>
+
+  <!-- Settings -->
+  <div class="border-t border-gray-100 dark:border-gray-800 px-4 sm:px-8 py-7 grid gap-8 md:grid-cols-3">
+    <div>
+      <span class="block text-sm font-semibold mb-2.5">Dimensions (px)</span>
+      <div class="flex items-center gap-2">
+        <input type="number" id="rz-width" min="1" placeholder="Width" aria-label="Width in pixels" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium" />
+        <span class="text-gray-400 font-medium" aria-hidden="true">×</span>
+        <input type="number" id="rz-height" min="1" placeholder="Height" aria-label="Height in pixels" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium" />
+      </div>
+      <label class="flex items-center gap-2 mt-3 cursor-pointer select-none">
+        <input type="checkbox" id="rz-lock" checked class="w-4 h-4 accent-gray-900 dark:accent-gray-100 cursor-pointer" />
+        <span class="text-sm text-gray-600 dark:text-gray-300">Keep aspect ratio</span>
+      </label>
+    </div>
+    <div>
+      <span class="block text-sm font-semibold mb-2.5">Scale</span>
+      <div class="flex gap-1.5 flex-wrap" id="rz-scaleRow">
+        <button type="button" class="preset" data-scale="25">25%</button>
+        <button type="button" class="preset" data-scale="50">50%</button>
+        <button type="button" class="preset" data-scale="75">75%</button>
+        <button type="button" class="preset" data-scale="100">100%</button>
+      </div>
+      <p class="text-[0.8rem] text-gray-400 leading-relaxed mt-2">Scales every image by the same percentage, whatever its size.</p>
+    </div>
+    <div>
+      <span class="block text-sm font-semibold mb-2.5">Output format</span>
+      <div class="seg" id="rz-formatSeg" role="group" aria-label="Output format">
+        {formatButtons.map((b) => (
+          <button type="button" data-fmt={b.fmt} class={b.fmt === 'auto' ? 'active' : undefined}>{b.label}</button>
+        ))}
+      </div>
+      <p class="text-[0.8rem] text-gray-400 leading-relaxed mt-2" id="rz-formatNote">Keeps each file's own format.</p>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="results border-t border-gray-100 dark:border-gray-800" id="rz-results">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 sm:px-8 py-[18px] bg-gray-50 dark:bg-gray-800/60 border-b border-gray-100 dark:border-gray-800">
+      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="rz-statCount">0</b><span class="text-[0.72rem] text-gray-400 font-medium">Images</span></div>
+      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="rz-statBefore">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium">Before</span></div>
+      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold text-emerald-600" id="rz-statAfter">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium">After</span></div>
+      <div class="flex-1"></div>
+      <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors" id="rz-clearBtn" type="button">Clear all</button>
+      <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed" id="rz-downloadAllBtn" type="button">Download all (.zip)</button>
+    </div>
+    <ul class="file-list" id="rz-fileList"></ul>
+  </div>
+</div>
+
+<div class="toast" id="rz-toast" role="status"></div>
+
+<style is:global>
+  /* Carried from Compressor.astro — the resizer page does not load Compressor,
+     so the shared dynamic-row vocabulary is defined here too. */
+  .results { display: none; }
+  .results.show { display: block; }
+  #rz-dropzone.dragging { border-color: #111827; background: #f3f4f6; }
+  .dark #rz-dropzone.dragging { border-color: #f9fafb; background: rgba(249, 250, 251, 0.08); }
+
+  .preset { border: 1px solid #e5e7eb; background: transparent; color: #6b7280; border-radius: 999px; padding: 5px 13px; font-size: 0.8rem; font-weight: 500; min-height: 2rem; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
+  .preset:hover { color: #111827; border-color: #d1d5db; }
+  .preset.active { background: #111827; color: #fff; border-color: #111827; }
+  .dark .preset { border-color: #374151; color: #9ca3af; }
+  .dark .preset:hover { color: #fff; border-color: #4b5563; }
+  .dark .preset.active { background: #f9fafb; color: #111827; border-color: #f9fafb; }
+
+  .seg { display: flex; border: 1px solid #d1d5db; border-radius: 10px; overflow: hidden; }
+  .seg button { flex: 1; border: 0; background: transparent; color: #6b7280; font-weight: 500; font-size: 0.88rem; padding: 9px 4px; min-height: 2.5rem; cursor: pointer; transition: background-color .15s, color .15s; }
+  .seg button + button { border-left: 1px solid #e5e7eb; }
+  .seg button.active { background: #111827; color: #fff; }
+  .dark .seg { border-color: #4b5563; }
+  .dark .seg button + button { border-left-color: #374151; }
+  .dark .seg button.active { background: #f9fafb; color: #111827; }
+
+  .file-list { list-style: none; margin: 0; padding: 6px 14px; }
+  .file-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 12px 10px; }
+  .file-item + .file-item { border-top: 1px solid #f3f4f6; }
+  .dark .file-item + .file-item { border-top-color: #1f2937; }
+  .file-item .thumb { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: #f9fafb; border: 1px solid #e5e7eb; }
+  .dark .file-item .thumb { background: #111827; border-color: #374151; }
+  .f-name { font-weight: 500; font-size: 0.94rem; word-break: break-all; }
+  .f-meta { font-size: 0.8rem; color: #9ca3af; font-family: ui-monospace, Menlo, monospace; margin-top: 1px; }
+  .f-sizes { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; font-size: 0.88rem; }
+  .f-sizes .old { color: #9ca3af; text-decoration: line-through; font-family: ui-monospace, Menlo, monospace; font-size: 0.84rem; }
+  .f-sizes .arrow { color: #9ca3af; }
+  .f-sizes .new { font-family: ui-monospace, Menlo, monospace; font-weight: 600; font-size: 0.88rem; }
+  .pill { font-size: 0.74rem; font-weight: 600; border-radius: 999px; padding: 2px 9px; background: #e6f4ec; color: #007a4d; white-space: nowrap; }
+  .pill.flat { background: #f3f4f6; color: #6b7280; }
+  .pill.err { background: #fdecea; color: #d92d20; }
+  .dark .pill { background: #0c2b1f; color: #34c98e; }
+  .dark .pill.flat { background: #1f2937; color: #9ca3af; }
+  .dark .pill.err { background: #331512; color: #ff6b61; }
+  .f-actions { display: flex; gap: 6px; align-items: center; }
+  .icon-btn { width: 38px; height: 38px; min-height: 38px; border-radius: 10px; border: 1px solid #e5e7eb; background: transparent; color: #6b7280; display: grid; place-items: center; cursor: pointer; transition: color .15s, border-color .15s; }
+  .icon-btn:hover { border-color: #d1d5db; color: #111827; }
+  .icon-btn.primary { background: #111827; border-color: #111827; color: #fff; }
+  .dark .icon-btn { border-color: #374151; color: #9ca3af; }
+  .dark .icon-btn:hover { border-color: #4b5563; color: #fff; }
+  .dark .icon-btn.primary { background: #f9fafb; border-color: #f9fafb; color: #111827; }
+  .spinner { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid #d1d5db; border-top-color: #111827; animation: rz-spin .7s linear infinite; }
+  .dark .spinner { border-color: #374151; border-top-color: #f9fafb; }
+  @keyframes rz-spin { to { transform: rotate(360deg); } }
+  .working { display: flex; align-items: center; gap: 8px; color: #6b7280; font-size: 0.88rem; }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 80px); background: #111827; color: #fff; padding: 11px 18px; border-radius: 999px; font-weight: 500; font-size: 0.9rem; z-index: 70; transition: transform .25s, opacity .25s; max-width: 90vw; text-align: center; opacity: 0; pointer-events: none; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+  .dark .toast { background: #f9fafb; color: #111827; }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+  .drag-veil { position: fixed; inset: 0; z-index: 55; display: none; place-items: center; background: rgba(255,255,255,.85); backdrop-filter: blur(4px); border: 2px dashed #111827; pointer-events: none; font-weight: 600; font-size: 1.2rem; }
+  .dark .drag-veil { background: rgba(0,0,0,.85); border-color: #f9fafb; }
+  .drag-veil.show { display: grid; }
+
+  @media (max-width: 760px) {
+    .file-item { grid-template-columns: 48px 1fr; }
+    .file-item .thumb { width: 48px; height: 48px; }
+    .f-actions { grid-column: 1 / -1; justify-content: flex-end; }
+  }
+</style>
+
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script is:inline>
+  (function () {
+    "use strict";
+    var $ = function (id) { return document.getElementById(id); };
+    var dropzone = $("rz-dropzone"), fileInput = $("rz-fileInput"), fileList = $("rz-fileList"),
+        results = $("rz-results"), widthInput = $("rz-width"), heightInput = $("rz-height"),
+        lockInput = $("rz-lock"), formatSeg = $("rz-formatSeg"), formatNote = $("rz-formatNote"),
+        toast = $("rz-toast"), dragVeil = $("rz-dragVeil");
+
+    /* scalePct > 0 means the last sizing choice was a percentage preset:
+       targets are then computed per file from its own dimensions. Manual
+       W/H edits clear it and switch to pixel mode. */
+    var settings = { width: 0, height: 0, lock: true, scalePct: 0, format: "auto" };
+    var items = [];
+    var uid = 0;
+    var reprocessTimer = null;
+    var toastTimer = null;
+
+    var FORMAT_NOTES = {
+      "auto": "Keeps each file's own format.",
+      "image/png": "Outputs PNG — transparency preserved, lossless.",
+      "image/jpeg": "Outputs JPG — transparency becomes white.",
+      "image/webp": "Outputs WebP — small files, transparency kept."
+    };
+    var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
+    }
+
+    function formatBytes(bytes) {
+      if (bytes === 0) return "0 B";
+      var units = ["B", "KB", "MB", "GB"];
+      var i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+      var v = bytes / Math.pow(1024, i);
+      return (i === 0 ? v : v.toFixed(v >= 100 ? 0 : 1)) + " " + units[i];
+    }
+
+    function baseName(name) {
+      var dot = name.lastIndexOf(".");
+      return dot > 0 ? name.slice(0, dot) : name;
+    }
+
+    function firstItem() {
+      for (var i = 0; i < items.length; i++) if (items[i].width > 0) return items[i];
+      return null;
+    }
+
+    /* Per-file target dimensions. Percentage mode scales each file by its
+       own size; a lone width/height derives the other side from each file's
+       own ratio; both dimensions + lock off = exact; both + lock on = the
+       width drives and the ratio is preserved per file. */
+    function targetDims(item) {
+      var w = item.width, h = item.height;
+      if (!w || !h) return { w: 0, h: 0 };
+      if (settings.scalePct > 0) {
+        return {
+          w: Math.max(1, Math.round(w * settings.scalePct / 100)),
+          h: Math.max(1, Math.round(h * settings.scalePct / 100))
+        };
+      }
+      var tw = settings.width, th = settings.height;
+      if (tw > 0 && th > 0 && !settings.lock) return { w: tw, h: th };
+      if (tw > 0) return { w: tw, h: Math.max(1, Math.round(tw * h / w)) };
+      if (th > 0) return { w: Math.max(1, Math.round(th * w / h)), h: th };
+      return { w: w, h: h };
+    }
+
+    function fillInputsFromScale(item) {
+      if (settings.scalePct > 0 && settings.width === 0 && settings.height === 0) {
+        settings.width = Math.max(1, Math.round(item.width * settings.scalePct / 100));
+        settings.height = Math.max(1, Math.round(item.height * settings.scalePct / 100));
+        widthInput.value = settings.width;
+        heightInput.value = settings.height;
+      }
+    }
+
+    function addFiles(fileListIn) {
+      var added = 0;
+      Array.prototype.forEach.call(fileListIn, function (file) {
+        if (!file.type || file.type.indexOf("image/") !== 0) return;
+        var item = {
+          id: ++uid,
+          file: file,
+          name: file.name || ("pasted-image-" + uid + ".png"),
+          type: file.type,
+          origSize: file.size,
+          origURL: URL.createObjectURL(file),
+          width: 0, height: 0,
+          status: "working",
+          outBlob: null, outURL: null, outSize: 0, outName: "",
+          outType: "", outW: 0, outH: 0, keptOriginal: false, error: "", note: ""
+        };
+        items.push(item);
+        renderItem(item);
+        added++;
+        processItem(item);
+      });
+      if (added === 0) {
+        showToast("Only image files, please.");
+      } else {
+        updateSummary();
+        results.classList.add("show");
+      }
+    }
+
+    function loadImage(src) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function processItem(item) {
+      item.status = "working";
+      renderItem(item);
+      if (item.type === "image/gif" || item.type === "image/svg+xml") {
+        item.outBlob = item.file;
+        item.outURL = item.origURL;
+        item.outSize = item.file.size;
+        item.outName = item.name;
+        item.outType = item.type;
+        item.keptOriginal = true;
+        item.note = item.type === "image/gif" ? "GIF kept as-is" : "SVG kept as-is";
+        item.status = "done";
+        loadImage(item.origURL).then(function (img) {
+          item.width = img.naturalWidth; item.height = img.naturalHeight;
+          item.outW = item.width; item.outH = item.height;
+          fillInputsFromScale(item);
+          renderItem(item); updateSummary();
+        }).catch(function () { renderItem(item); updateSummary(); });
+        updateSummary();
+        return;
+      }
+      loadImage(item.origURL).then(function (img) {
+        item.width = img.naturalWidth;
+        item.height = img.naturalHeight;
+        fillInputsFromScale(item);
+        return resizeImage(item, img);
+      }).then(function () {
+        renderItem(item);
+        updateSummary();
+      }).catch(function () {
+        item.status = "error";
+        item.error = "Could not read this file.";
+        renderItem(item);
+        updateSummary();
+      });
+    }
+
+    function resizeImage(item, img) {
+      return new Promise(function (resolve) {
+        var outType = settings.format === "auto"
+          ? (EXT[item.type] ? item.type : "image/jpeg")
+          : settings.format;
+        var t = targetDims(item);
+        var w = Math.max(1, t.w), h = Math.max(1, t.h);
+
+        var canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        if (outType === "image/jpeg") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.drawImage(img, 0, 0, w, h);
+
+        canvas.toBlob(function (blob) {
+          if (!blob) {
+            canvas.toBlob(function (b2) { finish(b2, "image/jpeg"); }, "image/jpeg", 0.92);
+            return;
+          }
+          finish(blob, outType);
+
+          function finish(b, type) {
+            if (!b) { item.status = "error"; item.error = "Resize failed."; resolve(); return; }
+            if (item.outURL && item.outURL !== item.origURL) URL.revokeObjectURL(item.outURL);
+            item.outBlob = b;
+            item.outURL = URL.createObjectURL(b);
+            item.outSize = b.size;
+            item.outType = type;
+            item.outW = w; item.outH = h;
+            item.outName = baseName(item.name) + "-resized." + (EXT[type] || "jpg");
+            item.keptOriginal = false;
+            item.note = "";
+            item.status = "done";
+            resolve();
+          }
+        }, outType, 0.92);
+      });
+    }
+
+    function esc(s) {
+      return s.replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function renderItem(item) {
+      var li = document.querySelector('[data-rz-item="' + item.id + '"]');
+      if (!li) {
+        li = document.createElement("li");
+        li.className = "file-item";
+        li.setAttribute("data-rz-item", item.id);
+        fileList.appendChild(li);
+      }
+      var dims = item.width ? (item.width + " × " + item.height + " px") : "…";
+      if (item.status === "done" && item.outW) dims += " → " + item.outW + " × " + item.outH + " px";
+      var body = "";
+      if (item.status === "working") {
+        body = '<div class="working"><span class="spinner"></span> Resizing…</div>';
+      } else if (item.status === "error") {
+        body = '<div class="f-sizes"><span class="pill err">Error</span><span style="font-size:.85rem;color:#9ca3af">' + esc(item.error) + "</span></div>";
+      } else {
+        var pct = item.origSize > 0 ? Math.round((1 - item.outSize / item.origSize) * 100) : 0;
+        var pill;
+        if (item.keptOriginal) pill = '<span class="pill flat">' + esc(item.note || "Kept original") + "</span>";
+        else if (pct > 0) pill = '<span class="pill">−' + pct + "%</span>";
+        else if (pct < 0) pill = '<span class="pill flat">+' + Math.abs(pct) + "%</span>";
+        else pill = '<span class="pill flat">Same size</span>';
+        body =
+          '<div class="f-sizes">' +
+            '<span class="old">' + formatBytes(item.origSize) + '</span>' +
+            '<span class="arrow">→</span>' +
+            '<span class="new">' + formatBytes(item.outSize) + '</span>' + pill +
+          "</div>";
+      }
+      var actions = "";
+      if (item.status === "done") {
+        actions =
+          '<button class="icon-btn primary" type="button" data-act="download" aria-label="Download" title="Download">' +
+            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>' +
+          "</button>";
+      }
+      actions +=
+        '<button class="icon-btn" type="button" data-act="remove" aria-label="Remove" title="Remove">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+        "</button>";
+
+      li.innerHTML =
+        '<img class="thumb" src="' + item.origURL + '" alt="" />' +
+        "<div>" +
+          '<div class="f-name">' + esc(item.name) + "</div>" +
+          '<div class="f-meta">' + dims + "</div>" +
+          body +
+        "</div>" +
+        '<div class="f-actions">' + actions + "</div>";
+
+      var btns = li.querySelectorAll("[data-act]");
+      Array.prototype.forEach.call(btns, function (btn) {
+        btn.addEventListener("click", function () {
+          var act = btn.getAttribute("data-act");
+          if (act === "download") downloadItem(item);
+          else if (act === "remove") removeItem(item);
+        });
+      });
+    }
+
+    function updateSummary() {
+      var done = items.filter(function (i) { return i.status === "done"; });
+      var working = items.some(function (i) { return i.status === "working"; });
+      var before = 0, after = 0;
+      items.forEach(function (i) { before += i.origSize; });
+      done.forEach(function (i) { after += i.outSize; });
+      $("rz-statCount").textContent = items.length;
+      $("rz-statBefore").textContent = formatBytes(before);
+      $("rz-statAfter").textContent = working ? "…" : formatBytes(after);
+      $("rz-downloadAllBtn").disabled = working || done.length === 0;
+    }
+
+    function removeItem(item) {
+      items = items.filter(function (i) { return i.id !== item.id; });
+      var li = document.querySelector('[data-rz-item="' + item.id + '"]');
+      if (li) li.remove();
+      if (item.outURL && item.outURL !== item.origURL) URL.revokeObjectURL(item.outURL);
+      URL.revokeObjectURL(item.origURL);
+      if (items.length === 0) results.classList.remove("show");
+      updateSummary();
+    }
+
+    function downloadItem(item) {
+      if (!item.outURL) return;
+      var a = document.createElement("a");
+      a.href = item.outURL;
+      a.download = item.outName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    $("rz-downloadAllBtn").addEventListener("click", function () {
+      var done = items.filter(function (i) { return i.status === "done" && i.outBlob; });
+      if (!done.length) return;
+      if (done.length === 1) { downloadItem(done[0]); return; }
+      if (window.JSZip) {
+        var zip = new JSZip();
+        var used = {};
+        done.forEach(function (item) {
+          var name = item.outName;
+          if (used[name]) { name = baseName(name) + "-" + item.id + "." + (EXT[item.outType] || "bin"); }
+          used[name] = true;
+          zip.file(name, item.outBlob);
+        });
+        zip.generateAsync({ type: "blob" }).then(function (blob) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = "resized-images.zip";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }).catch(function () { done.forEach(downloadItem); });
+      } else {
+        done.forEach(function (item, idx) {
+          setTimeout(function () { downloadItem(item); }, idx * 350);
+        });
+      }
+    });
+
+    $("rz-clearBtn").addEventListener("click", function () {
+      items.slice().forEach(removeItem);
+      showToast("Cleared.");
+    });
+
+    function scheduleReprocess() {
+      clearTimeout(reprocessTimer);
+      reprocessTimer = setTimeout(function () {
+        items.forEach(function (item) {
+          if (item.type !== "image/gif" && item.type !== "image/svg+xml") processItem(item);
+        });
+      }, 220);
+    }
+
+    function clearScalePills() {
+      document.querySelectorAll("#rz-scaleRow .preset").forEach(function (p) {
+        p.classList.remove("active");
+      });
+    }
+
+    function onDimInput(which) {
+      var first = firstItem();
+      settings.scalePct = 0;
+      clearScalePills();
+      if (which === "width") {
+        settings.width = parseInt(widthInput.value, 10) || 0;
+        if (settings.lock && first && settings.width > 0) {
+          settings.height = Math.max(1, Math.round(settings.width * first.height / first.width));
+          heightInput.value = settings.height;
+        }
+      } else {
+        settings.height = parseInt(heightInput.value, 10) || 0;
+        if (settings.lock && first && settings.height > 0) {
+          settings.width = Math.max(1, Math.round(settings.height * first.width / first.height));
+          widthInput.value = settings.width;
+        }
+      }
+      scheduleReprocess();
+    }
+    widthInput.addEventListener("input", function () { onDimInput("width"); });
+    heightInput.addEventListener("input", function () { onDimInput("height"); });
+
+    lockInput.addEventListener("change", function () {
+      settings.lock = lockInput.checked;
+      var first = firstItem();
+      if (settings.lock && first && settings.width > 0) {
+        settings.height = Math.max(1, Math.round(settings.width * first.height / first.width));
+        heightInput.value = settings.height;
+      }
+      scheduleReprocess();
+    });
+
+    document.querySelectorAll("#rz-scaleRow .preset").forEach(function (p) {
+      p.addEventListener("click", function () {
+        document.querySelectorAll("#rz-scaleRow .preset").forEach(function (b) {
+          b.classList.toggle("active", b === p);
+        });
+        settings.scalePct = parseInt(p.getAttribute("data-scale"), 10) || 0;
+        var first = firstItem();
+        if (first) {
+          settings.width = Math.max(1, Math.round(first.width * settings.scalePct / 100));
+          settings.height = Math.max(1, Math.round(first.height * settings.scalePct / 100));
+          widthInput.value = settings.width;
+          heightInput.value = settings.height;
+        }
+        scheduleReprocess();
+      });
+    });
+
+    formatSeg.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      settings.format = btn.getAttribute("data-fmt");
+      formatSeg.querySelectorAll("button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      formatNote.textContent = FORMAT_NOTES[settings.format];
+      scheduleReprocess();
+    });
+
+    $("rz-pickBtn").addEventListener("click", function (e) {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    dropzone.addEventListener("click", function () { fileInput.click(); });
+    dropzone.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+    });
+    fileInput.addEventListener("change", function () {
+      addFiles(fileInput.files);
+      fileInput.value = "";
+    });
+
+    ["dragenter", "dragover"].forEach(function (ev) {
+      window.addEventListener(ev, function (e) {
+        e.preventDefault();
+        if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], "Files") !== -1) {
+          dragVeil.classList.add("show");
+          dropzone.classList.add("dragging");
+        }
+      });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      window.addEventListener(ev, function (e) {
+        e.preventDefault();
+        if (ev === "dragleave" && e.relatedTarget) return;
+        dragVeil.classList.remove("show");
+        dropzone.classList.remove("dragging");
+      });
+    });
+    window.addEventListener("drop", function (e) {
+      if (e.dataTransfer && e.dataTransfer.files.length) {
+        addFiles(e.dataTransfer.files);
+      }
+    });
+    window.addEventListener("paste", function (e) {
+      if (e.clipboardData && e.clipboardData.files.length) {
+        addFiles(e.clipboardData.files);
+        showToast("Image pasted.");
+      }
+    });
+
+    updateSummary();
+  })();
+</script>

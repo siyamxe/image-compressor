@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const tools = [
+  { href: '/tools/image-resizer', label: 'Image Resizer', desc: 'Set exact pixel dimensions or scale any image by a percentage.' },
+  { href: '/tools/image-converter', label: 'Image Converter', desc: 'Convert between JPG, PNG and WebP at a quality you choose.' },
+  { href: '/tools/compress-png', label: 'Compress PNG', desc: 'Shrink PNG files with palette trim — dimensions untouched.' },
+  { href: '/tools/resize-png', label: 'Resize PNG', desc: 'Cap a PNG’s longest side at a preset size, transparency kept.' },
+  { href: '/tools/compress-jpeg', label: 'Compress JPG', desc: 'Re-encode JPG photos smaller at the quality you pick.' },
+  { href: '/tools/compress-webp', label: 'Compress WebP', desc: 'Squeeze WebP files down for faster pages.' },
+];
+---
+
+<Layout title="Tools — PNG Resizer" description="Every PNG Resizer tool, free in your browser: resize and compress PNGs, resize any image to exact pixels, and convert between JPG, PNG and WebP. No uploads, no sign-up.">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <!-- Header -->
+    <div class="mb-12">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Tools</h1>
+      <p class="text-gray-500 dark:text-gray-400 text-lg leading-relaxed">Every tool runs in your browser — no uploads, no sign-up, no limits.</p>
+    </div>
+
+    <!-- Featured: the main tool -->
+    <a href="/" class="block bg-white dark:bg-gray-900 rounded-2xl shadow-none border border-gray-200 dark:border-gray-800 p-8 sm:p-10 mb-4 group">
+      <div class="flex items-start justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2.5">PNG Resizer</h2>
+          <p class="text-gray-500 dark:text-gray-400 leading-relaxed max-w-xl">The main tool: resize and compress PNGs in one place — transparency preserved, edges sharp, files never uploaded.</p>
+        </div>
+        <span class="text-gray-300 dark:text-gray-600 group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors text-2xl leading-none mt-1.5" aria-hidden="true">→</span>
+      </div>
+    </a>
+
+    <!-- All other tools -->
+    <div class="divide-y divide-gray-200 dark:divide-gray-800 border-t border-b border-gray-200 dark:border-gray-800">
+      {tools.map((t) => (
+        <a href={t.href} class="flex items-center justify-between gap-6 py-5 group">
+          <div class="min-w-0">
+            <h3 class="font-semibold text-[1.05rem] mb-0.5">{t.label}</h3>
+            <p class="text-gray-500 dark:text-gray-400 text-[0.93rem] leading-relaxed">{t.desc}</p>
+          </div>
+          <span class="text-gray-300 dark:text-gray-600 group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors text-xl leading-none shrink-0" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

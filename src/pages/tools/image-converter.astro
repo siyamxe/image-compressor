@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ImageConverter from '../../components/ImageConverter.astro';
+---
+
+<Layout title="Image Converter — Convert JPG, PNG & WebP Free" description="Convert images between JPG, PNG and WebP free, right in your browser: no uploads, no sign-up. Control quality, keep transparency where the format supports it.">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-600 dark:text-gray-300">Image Converter</span>
+    </nav>
+
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <div class="inline-grid place-items-center w-14 h-14 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 mb-5">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Image Converter</h1>
+      <p class="text-gray-500 dark:text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">Convert JPG ↔ PNG ↔ WebP in your browser — no uploads, no queues, no watermarks.</p>
+    </div>
+
+    <ImageConverter />
+
+    <!-- SEO content -->
+    <section class="mt-14 space-y-4">
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">When to use each format</h2>
+        <ul class="text-gray-600 dark:text-gray-300 leading-relaxed space-y-2">
+          <li><strong>PNG</strong> — graphics, screenshots and logos: lossless, with transparency.</li>
+          <li><strong>JPG</strong> — photos, everywhere: the universal format, small at quality 80–90.</li>
+          <li><strong>WebP</strong> — the web: typically 25–35% smaller than JPG, transparency included.</li>
+        </ul>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">Transparency and JPG</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">JPG has no alpha channel. Convert a transparent PNG or WebP to JPG and the see-through areas are flattened onto white — right for product photos on white backgrounds, wrong for logos and overlays. If the transparency matters, convert to PNG or WebP instead; both carry it through untouched.</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">Quality, briefly</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Quality only applies to JPG and WebP output — PNG is lossless, so the slider steps aside. At 90 the conversion is visually indistinguishable from the original; 75–80 is the sweet spot for web use, where files shrink hard and screens can't tell the difference.</p>
+      </div>
+    </section>
+  </div>
+</Layout>
