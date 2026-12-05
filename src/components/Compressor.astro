@@ -27,13 +27,19 @@ const FORMAT_NOTES: Record<string, string> = {
   'image/jpeg': 'Converts everything to JPG. Best compatibility — but transparency becomes white.',
   'image/webp': 'Converts everything to WebP — typically the smallest files for the web.',
   'image/png': 'Converts everything to PNG. Lossless at quality 100; lower quality trims the color palette.',
+  'image/avif': 'Converts everything to AVIF — the smallest files, in modern browsers.',
+  'image/bmp': 'Converts everything to BMP. Uncompressed and large — for legacy tools that need it.',
+  'image/x-icon': 'Converts everything to a Windows icon (.ico), max 256 px — made for favicons.',
 };
 
-const formatButtons = [
-  { fmt: 'auto', label: 'Auto', i18n: 'fmtAuto' },
+const formatOptions = [
+  { fmt: 'auto', label: 'Auto — keep original', i18n: 'fmtAuto' },
+  { fmt: 'image/png', label: 'PNG' },
   { fmt: 'image/jpeg', label: 'JPG' },
   { fmt: 'image/webp', label: 'WebP' },
-  { fmt: 'image/png', label: 'PNG' },
+  { fmt: 'image/avif', label: 'AVIF' },
+  { fmt: 'image/bmp', label: 'BMP' },
+  { fmt: 'image/x-icon', label: 'ICO — favicon' },
 ];
 ---
 
@@ -68,12 +74,12 @@ const formatButtons = [
       </div>
     </div>
     <div>
-      <span class="block text-sm font-semibold mb-2.5" data-i18n="setFormat">Output format</span>
-      <div class="seg" id="formatSeg" role="group" aria-label="Output format">
-        {formatButtons.map((b) => (
-          <button type="button" data-fmt={b.fmt} class={initialFormat === b.fmt ? 'active' : undefined} data-i18n={b.i18n}>{b.label}</button>
+      <label for="formatSel" class="block text-sm font-semibold mb-2.5" data-i18n="setFormat">Output format</label>
+      <select id="formatSel" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium" aria-label="Output format">
+        {formatOptions.map((o) => (
+          <option value={o.fmt} selected={initialFormat === o.fmt} data-i18n={o.i18n}>{o.label}</option>
         ))}
-      </div>
+      </select>
       <p class="text-[0.8rem] text-gray-400 leading-relaxed mt-2" id="formatNote">{FORMAT_NOTES[initialFormat]}</p>
     </div>
     <div>
@@ -143,13 +149,6 @@ const formatButtons = [
   .dark .preset:hover { color: #fff; border-color: #4b5563; }
   .dark .preset.active { background: #f9fafb; color: #111827; border-color: #f9fafb; }
 
-  .seg { display: flex; border: 1px solid #d1d5db; border-radius: 10px; overflow: hidden; }
-  .seg button { flex: 1; border: 0; background: transparent; color: #6b7280; font-weight: 500; font-size: 0.88rem; padding: 9px 4px; min-height: 2.5rem; cursor: pointer; transition: background-color .15s, color .15s; }
-  .seg button + button { border-left: 1px solid #e5e7eb; }
-  .seg button.active { background: #111827; color: #fff; }
-  .dark .seg { border-color: #4b5563; }
-  .dark .seg button + button { border-left-color: #374151; }
-  .dark .seg button.active { background: #f9fafb; color: #111827; }
 
   .file-list { list-style: none; margin: 0; padding: 6px 14px; }
   .file-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 12px 10px; }
@@ -219,7 +218,7 @@ const formatButtons = [
 var $ = function (id) { return document.getElementById(id); };
         var dropzone = $("dropzone"), fileInput = $("fileInput"), fileList = $("fileList"),
             results = $("results"), qualityInput = $("quality"), qualityVal = $("qualityVal"),
-            formatSeg = $("formatSeg"), formatNote = $("formatNote"), maxDimSel = $("maxDim"),
+            formatSel = $("formatSel"), formatNote = $("formatNote"), maxDimSel = $("maxDim"),
             toast = $("toast"), dragVeil = $("dragVeil");
 
         var settings = { quality: 80, format: (document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-format")) || "auto", maxDim: parseInt((document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-maxdim")) || "0", 10) || 0 };
@@ -232,9 +231,13 @@ var $ = function (id) { return document.getElementById(id); };
           "auto": "noteAuto",
           "image/jpeg": "noteJpeg",
           "image/webp": "noteWebp",
-          "image/png": "notePng"
+          "image/png": "notePng",
+          "image/avif": "noteAvif",
+          "image/bmp": "noteBmp",
+          "image/x-icon": "noteIco"
         };
-        var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+        var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/bmp": "bmp", "image/x-icon": "ico", "image/vnd.microsoft.icon": "ico" };
+        var avifWarned = false;
 
         function showToast(msg) {
           toast.textContent = msg;
@@ -254,6 +257,52 @@ var $ = function (id) { return document.getElementById(id); };
         function baseName(name) {
           var dot = name.lastIndexOf(".");
           return dot > 0 ? name.slice(0, dot) : name;
+        }
+
+        function canvasToBmpBlob(canvas) {
+          var w = canvas.width, h = canvas.height;
+          var data = canvas.getContext("2d").getImageData(0, 0, w, h).data;
+          var rowSize = Math.floor((24 * w + 31) / 32) * 4;
+          var pixelSize = rowSize * h;
+          var buf = new ArrayBuffer(54 + pixelSize);
+          var v = new DataView(buf);
+          v.setUint8(0, 0x42); v.setUint8(1, 0x4D);
+          v.setUint32(2, 54 + pixelSize, true);
+          v.setUint32(10, 54, true);
+          v.setUint32(14, 40, true);
+          v.setInt32(18, w, true);
+          v.setInt32(22, -h, true);
+          v.setUint16(26, 1, true);
+          v.setUint16(28, 24, true);
+          v.setUint32(34, pixelSize, true);
+          for (var y = 0; y < h; y++) {
+            var rowStart = 54 + y * rowSize;
+            for (var x = 0; x < w; x++) {
+              var i = (y * w + x) * 4, o = rowStart + x * 3;
+              v.setUint8(o, data[i + 2]);
+              v.setUint8(o + 1, data[i + 1]);
+              v.setUint8(o + 2, data[i]);
+            }
+          }
+          return new Blob([buf], { type: "image/bmp" });
+        }
+
+        function pngBlobToIcoBlob(pngBlob, w, h) {
+          return pngBlob.arrayBuffer().then(function (pngBuf) {
+            var buf = new ArrayBuffer(22 + pngBuf.byteLength);
+            var v = new DataView(buf);
+            v.setUint16(0, 0, true);
+            v.setUint16(2, 1, true);
+            v.setUint16(4, 1, true);
+            v.setUint8(6, w >= 256 ? 0 : w);
+            v.setUint8(7, h >= 256 ? 0 : h);
+            v.setUint16(10, 1, true);
+            v.setUint16(12, 32, true);
+            v.setUint32(14, pngBuf.byteLength, true);
+            v.setUint32(18, 22, true);
+            new Uint8Array(buf, 22).set(new Uint8Array(pngBuf));
+            return new Blob([buf], { type: "image/x-icon" });
+          });
         }
 
         function addFiles(fileListIn) {
@@ -345,7 +394,7 @@ var $ = function (id) { return document.getElementById(id); };
             var canvas = document.createElement("canvas");
             canvas.width = w; canvas.height = h;
             var ctx = canvas.getContext("2d");
-            if (outType === "image/jpeg") {
+            if (outType === "image/jpeg" || outType === "image/bmp") {
               ctx.fillStyle = "#ffffff";
               ctx.fillRect(0, 0, w, h);
             }
@@ -365,37 +414,63 @@ var $ = function (id) { return document.getElementById(id); };
               } catch (e) { /* fall through with lossless PNG */ }
             }
 
+            function finish(b, type) {
+              if (!b) { item.status = "error"; item.error = t("errFail"); resolve(); return; }
+              var resized = scale < 1;
+              if (b.size >= item.origSize && !resized && settings.format === "auto" && type === item.type) {
+                item.outBlob = item.file;
+                item.outURL = item.origURL;
+                item.outSize = item.file.size;
+                item.outName = item.name;
+                item.outType = item.type;
+                item.keptOriginal = true;
+                item.noteKey = "noteKept";
+              } else {
+                if (item.outURL && item.outURL !== item.origURL) URL.revokeObjectURL(item.outURL);
+                item.outBlob = b;
+                item.outURL = URL.createObjectURL(b);
+                item.outSize = b.size;
+                item.outType = type;
+                item.outName = baseName(item.name) + "-compressed." + (EXT[type] || "jpg");
+                item.keptOriginal = false;
+                item.noteKey = "";
+              }
+              item.status = "done";
+              resolve();
+            }
+
+            if (outType === "image/bmp") {
+              finish(canvasToBmpBlob(canvas), "image/bmp");
+              return;
+            }
+            if (outType === "image/x-icon") {
+              var iw = w, ih = h;
+              if (Math.max(w, h) > 256) {
+                var s = 256 / Math.max(w, h);
+                iw = Math.max(1, Math.round(w * s));
+                ih = Math.max(1, Math.round(h * s));
+              }
+              var ic = document.createElement("canvas");
+              ic.width = iw; ic.height = ih;
+              ic.getContext("2d").drawImage(canvas, 0, 0, iw, ih);
+              ic.toBlob(function (pb) {
+                if (!pb) { finish(null, "image/x-icon"); return; }
+                pngBlobToIcoBlob(pb, iw, ih).then(function (ib) { finish(ib, "image/x-icon"); });
+              }, "image/png");
+              return;
+            }
+
             canvas.toBlob(function (blob) {
               if (!blob) {
                 canvas.toBlob(function (b2) { finish(b2, "image/jpeg"); }, "image/jpeg", settings.quality / 100);
                 return;
               }
-              finish(blob, outType);
-
-              function finish(b, type) {
-                if (!b) { item.status = "error"; item.error = t("errFail"); resolve(); return; }
-                var resized = scale < 1;
-                if (b.size >= item.origSize && !resized && settings.format === "auto" && type === item.type) {
-                  item.outBlob = item.file;
-                  item.outURL = item.origURL;
-                  item.outSize = item.file.size;
-                  item.outName = item.name;
-                  item.outType = item.type;
-                  item.keptOriginal = true;
-                  item.noteKey = "noteKept";
-                } else {
-                  if (item.outURL && item.outURL !== item.origURL) URL.revokeObjectURL(item.outURL);
-                  item.outBlob = b;
-                  item.outURL = URL.createObjectURL(b);
-                  item.outSize = b.size;
-                  item.outType = type;
-                  item.outName = baseName(item.name) + "-compressed." + (EXT[type] || "jpg");
-                  item.keptOriginal = false;
-                  item.noteKey = "";
-                }
-                item.status = "done";
-                resolve();
+              if (outType === "image/avif" && blob.type !== "image/avif") {
+                if (!avifWarned) { avifWarned = true; showToast(t("toastAvif")); }
+                finish(blob, blob.type || "image/png");
+                return;
               }
+              finish(blob, outType);
             }, outType, settings.quality / 100);
           });
         }
@@ -555,11 +630,8 @@ var $ = function (id) { return document.getElementById(id); };
           });
         });
 
-        formatSeg.addEventListener("click", function (e) {
-          var btn = e.target.closest("button");
-          if (!btn) return;
-          settings.format = btn.getAttribute("data-fmt");
-          formatSeg.querySelectorAll("button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        formatSel.addEventListener("change", function () {
+          settings.format = formatSel.value;
           formatNote.textContent = t(FORMAT_NOTE_KEYS[settings.format]);
           scheduleRecompress();
         });
@@ -576,9 +648,7 @@ var $ = function (id) { return document.getElementById(id); };
             if (preset === "webp" || preset === "jpg") {
               var fmt = preset === "webp" ? "image/webp" : "image/jpeg";
               settings.format = fmt;
-              formatSeg.querySelectorAll("button").forEach(function (b) {
-                b.classList.toggle("active", b.getAttribute("data-fmt") === fmt);
-              });
+              formatSel.value = fmt;
               formatNote.textContent = t(FORMAT_NOTE_KEYS[fmt]);
             }
             if (preset === "resize1280") {
