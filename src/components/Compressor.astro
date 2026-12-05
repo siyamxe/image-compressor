@@ -95,8 +95,7 @@ const formatButtons = [
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 sm:px-8 py-[18px] bg-gray-50 dark:bg-gray-800/60 border-b border-gray-100 dark:border-gray-800">
       <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="statCount">0</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumImages">Images</span></div>
       <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="statBefore">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumBefore">Before</span></div>
-      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="statAfter">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumAfter">After</span></div>
-      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold text-emerald-600" id="statSaved">—</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumSaved">Saved</span></div>
+      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold text-emerald-600" id="statAfter">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumAfter">After</span></div>
       <div class="flex-1"></div>
       <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors" id="clearBtn" type="button" data-i18n="sumClear">Clear all</button>
       <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed" id="downloadAllBtn" type="button" data-i18n="sumDownload">Download all (.zip)</button>
@@ -475,12 +474,6 @@ var $ = function (id) { return document.getElementById(id); };
           $("statCount").textContent = items.length;
           $("statBefore").textContent = formatBytes(before);
           $("statAfter").textContent = working ? "…" : formatBytes(after);
-          if (!working && before > 0 && done.length) {
-            var pct = Math.round((1 - after / before) * 100);
-            $("statSaved").textContent = pct > 0 ? ("−" + pct + "% · " + formatBytes(before - after)) : "0%";
-          } else {
-            $("statSaved").textContent = "—";
-          }
           $("downloadAllBtn").disabled = working || done.length === 0;
         }
 
