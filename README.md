@@ -1,11 +1,12 @@
-# Image Compressor
+# PNG Resizer
 
-Free in-browser image compressor — compress JPG, PNG and WebP files with no
-uploads, no sign-up and no watermark. Batch compress, convert formats, resize,
-strip EXIF metadata, and compare before/after, all on the visitor's device.
+Free in-browser PNG resizer and compressor — resize and compress PNG files
+with no uploads, no sign-up and no watermark, transparency preserved. Batch
+process, convert formats (JPG/WebP supported), strip EXIF metadata, and
+compare before/after, all on the visitor's device.
 
-**Live placeholder URL:** https://imagecompressor.siyamxe.workers.dev
-(change `site` in `astro.config.mjs` when the real domain is ready)
+**Live URL:** https://pngresizer.online
+(`site` in `astro.config.mjs`; worker name `png-resizer` in `wrangler.toml`)
 
 ## Stack
 
@@ -37,12 +38,13 @@ src/
   components/      Header, Footer, Compressor (the tool), I18n
   pages/           index, guide, formats, faq, about, contact,
                    privacy-policy, terms, 404
-  pages/tools/     compress-jpeg, compress-png, compress-webp
+  pages/tools/     resize-png, compress-png, compress-jpeg, compress-webp
 ```
 
 ## Deploy
 
-Run `npm run build` and publish `dist/` to any static host (the placeholder
-URL follows the Cloudflare Workers/Pages pattern used by CalcBox). Every page
+Run `npm run build` and publish `dist/` to any static host, or deploy with
+`npx wrangler deploy` (see `wrangler.toml`) to Cloudflare at pngresizer.online.
+Every page
 is a real directory with its own `index.html`, so clean URLs work out of the
 box.

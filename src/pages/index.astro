@@ -5,23 +5,23 @@ import Compressor from '../components/Compressor.astro';
 const webAppJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'Image Compressor',
+  name: 'PNG Resizer',
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Any (web browser)',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   featureList:
-    'Batch image compression, JPG PNG WebP conversion, image resizing, EXIF removal, before/after comparison',
+    'PNG resizing by pixels and preset sizes, PNG compression with palette trim, transparency preserved, batch processing, JPG and WebP conversion, EXIF removal, before/after comparison',
 };
 ---
 
-<Layout title="Image Compressor — Compress JPG, PNG & WebP Free, No Upload">
+<Layout title="PNG Resizer — Resize & Compress PNG Free, No Upload">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppJsonLd)} />
 
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Hero -->
     <div class="text-center max-w-2xl mx-auto pt-16 sm:pt-24 pb-10">
-      <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.1] sm:leading-[1.05] mb-5" data-i18n-html="heroTitle">Compress images.<br />Keep the quality.</h1>
-      <p class="text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed" data-i18n="heroLede">Shrink JPG, PNG and WebP files right in your browser. No uploads, no sign-up, no limits.</p>
+      <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.1] sm:leading-[1.05] mb-5" data-i18n-html="heroTitle">Resize PNGs.<br />Keep the transparency.</h1>
+      <p class="text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed" data-i18n="heroLede">Shrink and resize PNG files right in your browser. No uploads, no sign-up — transparency and sharp edges preserved.</p>
     </div>
 
     <Compressor />
@@ -42,47 +42,64 @@ const webAppJsonLd = {
       </li>
     </ul>
 
+    <!-- The two PNG jobs -->
+    <div class="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto pb-4">
+      <a href="/tools/resize-png" class="block bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-7 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+        <h2 class="font-semibold text-lg mb-1.5">Resize PNG <span class="text-indigo-600" aria-hidden="true">→</span></h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-[0.95rem]">Change a PNG's dimensions — 1920, 1280, 800 px and more — proportionally, with the alpha channel untouched.</p>
+      </a>
+      <a href="/tools/compress-png" class="block bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-7 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+        <h2 class="font-semibold text-lg mb-1.5">Compress PNG <span class="text-indigo-600" aria-hidden="true">→</span></h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-[0.95rem]">Cut a PNG's file size with palette trim and resizing, while screenshots, logos and text stay pixel-perfect.</p>
+      </a>
+    </div>
+
     <!-- How it works / why -->
     <section class="max-w-3xl mx-auto py-12">
       <h2 class="text-3xl font-bold tracking-tight mb-4">How it works</h2>
       <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-        Most online compressors upload your photos to a server, queue them, and hand back a
+        Most online PNG tools upload your files to a server, queue them, and hand back a
         smaller file — sometimes with a watermark or a daily cap. This one skips the server
-        entirely. Your browser already knows how to encode JPG, PNG and WebP, so the whole
-        job — decode, resize, re-encode — happens on your own device, instantly.
+        entirely. Your browser already knows how to decode and encode PNG, so the whole
+        job — resize, palette trim, re-encode — happens on your own device, instantly.
       </p>
       <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-10">
         That design is why there is nothing to sign up for and nothing to pay: there is no
         server bill to cover. It is also why the tool is private by construction, not just
-        by policy — your images technically cannot be seen, kept or shared.
+        by policy — your PNGs technically cannot be seen, kept or shared.
       </p>
 
       <div class="space-y-4">
         <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
-          <h3 class="font-semibold text-lg mb-2">1. Drop your images</h3>
-          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Drag files in, browse, or paste from your clipboard. Batches are fine — twenty photos compress as fast as one.</p>
+          <h3 class="font-semibold text-lg mb-2">1. Drop your PNGs</h3>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Drag files in, browse, or paste a screenshot straight from your clipboard. Batches are fine — twenty PNGs process as fast as one.</p>
         </div>
         <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
-          <h3 class="font-semibold text-lg mb-2">2. Tune it live</h3>
-          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Move the quality slider, switch format, or set a max size — every image re-compresses instantly. Watch the sizes before you commit.</p>
+          <h3 class="font-semibold text-lg mb-2">2. Resize &amp; tune live</h3>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Set a max width/height, move the quality slider, or switch format — every PNG re-processes instantly. Watch the dimensions and sizes before you commit.</p>
         </div>
         <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
           <h3 class="font-semibold text-lg mb-2">3. Compare, then save</h3>
-          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Open the before/after slider on any image to check quality with your own eyes, then download one by one or all as a ZIP.</p>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Open the before/after slider on any PNG to check edges and transparency with your own eyes, then download one by one or all as a ZIP.</p>
         </div>
       </div>
 
-      <h2 class="text-3xl font-bold tracking-tight mt-14 mb-4">Why compress images at all?</h2>
+      <h2 class="text-3xl font-bold tracking-tight mt-14 mb-4">Why do PNGs get so big?</h2>
       <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-        A modern phone photo is often 3–8 MB. That is fine in a gallery and painful everywhere
-        else: slow web pages, bounced emails, rejected form uploads, and storage that fills up
-        with near-duplicates of the same pixels. At quality 80, a photo typically loses 40–70%
-        of its size with no visible difference on screen — the data being discarded is data
-        your eyes were never going to see.
+        PNG is lossless — it stores every pixel exactly. That is perfect for screenshots,
+        logos and graphics with transparency, and heavy everywhere else: a single 4K
+        screenshot or an exported design can run to several megabytes, most of it pixels
+        nobody will ever see at the size the image is actually displayed.
+      </p>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        Two levers fix it. Resizing to the dimensions you actually need is the big one —
+        halving the width quarters the pixels. Palette trim is the second: below quality
+        100 the tool reduces the color palette, which shrinks flat-color graphics hard
+        while edges stay sharp and transparency stays intact.
       </p>
       <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-        Need the right settings for a specific job — a website hero, a 100 KB form upload, a
-        product listing? The <a class="text-indigo-600 hover:underline" href="/guide">Guide</a>
+        Need the right settings for a specific job — a website graphic, an app icon, a
+        100 KB form upload? The <a class="text-indigo-600 hover:underline" href="/guide">Guide</a>
         has recommended settings for each, and the <a class="text-indigo-600 hover:underline" href="/faq">FAQ</a>
         answers the common questions.
       </p>

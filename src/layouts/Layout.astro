@@ -13,13 +13,13 @@ interface Props {
 
 const {
   title,
-  description = 'Free image compressor: reduce JPG, PNG and WebP file size online. No upload, no sign-up, no watermark. Batch compress, convert and resize — 100% in your browser.',
+  description = 'Free PNG resizer and compressor: resize and compress PNG files online. No upload, no sign-up, no watermark — transparency preserved, 100% in your browser.',
   canonical,
   ogType = 'website',
   ogImage,
 } = Astro.props;
 
-const brand = 'Image Compressor';
+const brand = 'PNG Resizer';
 const pageTitle = title.includes(brand) ? title : `${title} | ${brand}`;
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageURL = ogImage ?? new URL('/favicon.svg', Astro.site).toString();

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://imagecompressor.siyamxe.workers.dev/sitemap-index.xml
+Sitemap: https://pngresizer.online/sitemap-index.xml

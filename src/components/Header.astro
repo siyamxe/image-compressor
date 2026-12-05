@@ -1,8 +1,9 @@
 ---
 const navLinks = [
   { href: '/', label: 'Compressor', i18n: 'navCompress' },
+  { href: '/tools/resize-png', label: 'Resize PNG', i18n: 'navResizePng' },
+  { href: '/tools/compress-png', label: 'Compress PNG', i18n: 'navCompressPng' },
   { href: '/guide', label: 'Guide', i18n: 'navGuide' },
-  { href: '/formats', label: 'Formats', i18n: 'navFormats' },
   { href: '/faq', label: 'FAQ', i18n: 'navFaq' },
   { href: '/about', label: 'About', i18n: 'navAbout' },
 ];
@@ -19,7 +20,7 @@ const isActive = (href: string) =>
         <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white grid place-items-center shrink-0">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M16 21h3a2 2 0 0 0 2-2v-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
         </span>
-        <span class="hidden min-[480px]:inline whitespace-nowrap text-base lg:text-lg font-bold tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Image Compressor</span>
+        <span class="hidden min-[480px]:inline whitespace-nowrap text-base lg:text-lg font-bold tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">PNG Resizer</span>
       </a>
 
       <!-- Desktop nav -->

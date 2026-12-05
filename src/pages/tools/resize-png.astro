@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Compressor from '../../components/Compressor.astro';
+---
+
+<Layout title="Resize PNG — Change PNG Dimensions Online Free" description="Resize PNG images online free: change dimensions by pixels or preset sizes — Full HD, blog, thumbnail — with transparency preserved, right in your browser. No uploads, no sign-up.">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-600 dark:text-gray-300">Resize PNG</span>
+    </nav>
+
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <div class="inline-grid place-items-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 mb-5">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Resize PNG</h1>
+      <p class="text-gray-500 dark:text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">Change a PNG's width and height in seconds. Pre-set to cap the longest side at 1920 px, transparency kept — just drop your PNGs.</p>
+    </div>
+
+    <Compressor presetFormat="png" presetMaxDim={1920} />
+
+    <!-- SEO content -->
+    <section class="mt-14 space-y-4">
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">How to resize a PNG</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Drop your PNGs above — the tool is already set to PNG output with a 1920 px cap. Use the <strong>Max width / height</strong> dropdown to pick a different size, and every image re-processes instantly so you can watch the new dimensions and file size before downloading.</p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Resizing is proportional: the cap applies to the longest side and the other side scales to match, so nothing is ever stretched or squished. Download files one by one, or all of them as a ZIP.</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">Common PNG sizes</h2>
+        <ul class="text-gray-600 dark:text-gray-300 leading-relaxed space-y-2 list-disc pl-5">
+          <li><strong>1920 px — Full HD:</strong> website heroes, slides and full-screen graphics.</li>
+          <li><strong>1280 px — blog / email:</strong> article graphics and newsletter images, wide enough for retina slots at half size.</li>
+          <li><strong>800 px — thumbnail:</strong> previews, cards and listing images.</li>
+          <li><strong>512 px — app icon / sticker:</strong> the standard submission size for app icons and chat stickers.</li>
+          <li><strong>16–48 px — favicons:</strong> browser tab icons are tiny; a resized PNG is the usual starting point.</li>
+        </ul>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-4">The presets in the tool cover 800 px and up, which is where almost all resizing jobs live. For icon and favicon targets, resize here first, then do the final small step in your icon pipeline — starting from a clean, correctly-proportioned PNG.</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">Resizing vs compressing a PNG</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">They solve different problems. <strong>Resizing</strong> changes the dimensions — fewer pixels. <strong>Compressing</strong> keeps the dimensions and cuts the bytes, for PNG mainly by trimming the color palette below quality 100.</p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">If a PNG will be displayed smaller than its real size, resize first — it is the bigger lever by far, and the file gets smaller as a side effect. If the dimensions are already right and only the weight is wrong, head to <a class="text-indigo-600 hover:underline" href="/tools/compress-png">Compress PNG</a> instead. Most oversized screenshots want both.</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-xl mb-3">Transparency stays transparent</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Resizing here never flattens your image onto a white background — that is what happens when you convert a PNG to JPG. The alpha channel is carried through the resize and the re-encode, so logos, cut-outs and overlays keep their transparent edges.</p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Edges stay clean too: the before/after comparison slider on every result lets you check fine lines and transparent boundaries at full size before you download.</p>
+      </div>
+    </section>
+  </div>
+</Layout>

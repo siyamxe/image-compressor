@@ -1,10 +1,10 @@
-# Cloudflare Workers — static site config for Image Compressor
+# Cloudflare Workers — static site config for PNG Resizer
 # Deploy with: npx wrangler deploy
-# Serves the Astro build output (dist/) at https://image-compressor.<your-subdomain>.workers.dev
-# The site URL in astro.config.mjs (imagecompressor.siyamxe.workers.dev) is the
-# address to use once the worker is deployed under that name on his account.
+# Serves the Astro build output (dist/) at https://pngresizer.online
+# (worker name "png-resizer"; the custom domain pngresizer.online is the
+# address configured in astro.config.mjs.)
 
-name = "image-compressor"
+name = "png-resizer"
 compatibility_date = "2026-12-05"
 
 [assets]

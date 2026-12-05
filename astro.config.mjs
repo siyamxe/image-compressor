@@ -5,6 +5,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.new/config
 export default defineConfig({
-  site: 'https://imagecompressor.siyamxe.workers.dev',
+  site: 'https://pngresizer.online',
   integrations: [tailwind(), sitemap()],
 });

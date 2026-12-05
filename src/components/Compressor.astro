@@ -9,9 +9,10 @@
  */
 interface Props {
   presetFormat?: 'auto' | 'jpeg' | 'png' | 'webp';
+  presetMaxDim?: number;
 }
 
-const { presetFormat = 'auto' } = Astro.props;
+const { presetFormat = 'auto', presetMaxDim = 0 } = Astro.props;
 
 const MIME: Record<string, string> = {
   auto: 'auto',
@@ -38,7 +39,7 @@ const formatButtons = [
 
 <div class="drag-veil" id="dragVeil" data-i18n="veil">Drop images to compress</div>
 
-<div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden" id="tool" data-preset-format={initialFormat}>
+<div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden" id="tool" data-preset-format={initialFormat} data-preset-maxdim={presetMaxDim > 0 ? presetMaxDim : undefined}>
   <!-- Dropzone -->
   <div class="m-4 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-800/50 px-5 pt-14 pb-12 text-center cursor-pointer transition-colors hover:border-indigo-500 focus:outline-none focus:border-indigo-500" id="dropzone" tabindex="0" role="button" aria-label="Add images to compress">
     <div class="w-[52px] h-[52px] mx-auto mb-4 rounded-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-indigo-600 grid place-items-center shadow-sm">
@@ -78,13 +79,13 @@ const formatButtons = [
     <div>
       <label for="maxDim" class="block text-sm font-semibold mb-2.5" data-i18n="setMaxDim">Max width / height</label>
       <select id="maxDim" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-[0.92rem] font-medium">
-        <option value="0" selected data-i18n="dimOriginal">Original size</option>
-        <option value="3840">3840 px — 4K</option>
-        <option value="2560">2560 px — QHD</option>
-        <option value="1920">1920 px — Full HD</option>
-        <option value="1600" data-i18n="dimHero">1600 px — web hero</option>
-        <option value="1280" data-i18n="dimBlog">1280 px — blog / email</option>
-        <option value="800" data-i18n="dimThumb">800 px — thumbnail</option>
+        <option value="0" selected={presetMaxDim === 0} data-i18n="dimOriginal">Original size</option>
+        <option value="3840" selected={presetMaxDim === 3840}>3840 px — 4K</option>
+        <option value="2560" selected={presetMaxDim === 2560}>2560 px — QHD</option>
+        <option value="1920" selected={presetMaxDim === 1920}>1920 px — Full HD</option>
+        <option value="1600" selected={presetMaxDim === 1600} data-i18n="dimHero">1600 px — web hero</option>
+        <option value="1280" selected={presetMaxDim === 1280} data-i18n="dimBlog">1280 px — blog / email</option>
+        <option value="800" selected={presetMaxDim === 800} data-i18n="dimThumb">800 px — thumbnail</option>
       </select>
       <p class="text-[0.8rem] text-gray-400 leading-relaxed mt-2" data-i18n="dimNote">Resizing oversized phone photos cuts size faster than anything else.</p>
     </div>
@@ -220,7 +221,7 @@ var $ = function (id) { return document.getElementById(id); };
             formatSeg = $("formatSeg"), formatNote = $("formatNote"), maxDimSel = $("maxDim"),
             toast = $("toast"), dragVeil = $("dragVeil");
 
-        var settings = { quality: 80, format: (document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-format")) || "auto", maxDim: 0 };
+        var settings = { quality: 80, format: (document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-format")) || "auto", maxDim: parseInt((document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-maxdim")) || "0", 10) || 0 };
         var items = [];
         var uid = 0;
         var recompressTimer = null;

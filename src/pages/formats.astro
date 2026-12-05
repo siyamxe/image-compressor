@@ -3,6 +3,11 @@ import Layout from '../layouts/Layout.astro';
 
 const formats = [
   {
+    name: 'PNG', sub: 'Best for graphics', subKey: 'pngSub',
+    p: 'Lossless, so screenshots, logos and text stay pixel-perfect, with full transparency — but photo PNGs are huge. This is the format this site is built around: resize it, trim its palette, keep the edges.',
+    pKey: 'pngP', href: '/tools/resize-png', btn: 'Resize PNG',
+  },
+  {
     name: 'JPEG', sub: 'Best for photos', subKey: 'jpgSub',
     p: 'The universal photo format. Re-encoding at quality 80 typically cuts a camera JPEG by 40–70% with no visible difference on screen. No transparency; works everywhere.',
     pKey: 'jpgP', href: '/tools/compress-jpeg', btn: 'Compress JPEG',
@@ -12,15 +17,10 @@ const formats = [
     p: "Google's modern format beats JPEG by roughly 25–35% at equal quality and supports transparency like PNG. Supported by every current browser — the best default for websites.",
     pKey: 'webpP', href: '/tools/compress-webp', btn: 'Compress WebP',
   },
-  {
-    name: 'PNG', sub: 'Best for graphics', subKey: 'pngSub',
-    p: 'Lossless, so screenshots, logos and text stay pixel-perfect — but photo PNGs are huge. Keep PNG for graphics; convert photos to JPG or WebP instead.',
-    pKey: 'pngP', href: '/tools/compress-png', btn: 'Compress PNG',
-  },
 ];
 ---
 
-<Layout title="Formats — JPEG vs WebP vs PNG, Which Should You Use?" description="JPEG, WebP and PNG compared: which format for photos, graphics and the web, and how each one compresses.">
+<Layout title="Formats — PNG vs JPEG vs WebP, Which Should You Use?" description="PNG, JPEG and WebP compared: which format for graphics, photos and the web, and how each one resizes and compresses.">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3" data-i18n="formatsTitle">Formats</h1>
     <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-12" data-i18n="formatsLede">Format matters as much as the quality slider. Pick by the job, not by habit.</p>
